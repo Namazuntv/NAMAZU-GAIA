@@ -56,6 +56,11 @@ export function AppLayout() {
                 {t("nav.challenges")}
               </Link>
             </li>
+            <li>
+              <Link className="hover:text-fg" to="/mapa">
+                {t("nav.map")}
+              </Link>
+            </li>
             {status === "authenticated" ? (
               <>
                 <li>

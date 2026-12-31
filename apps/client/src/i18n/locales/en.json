@@ -9,6 +9,7 @@
     "history": "History",
     "library": "Library",
     "challenges": "Challenges",
+    "map": "Map",
     "login": "Sign in",
     "logout": "Sign out",
     "profile": "My profile",
@@ -197,6 +198,15 @@
     "alreadyChecked": "Today was already logged: it is not counted twice.",
     "completedNow": "Challenge completed! You earned {{points}} points.",
     "empty": "There are no challenges available yet."
+  },
+  "map": {
+    "title": "Map",
+    "intro": "Natural areas with a published location. The map is a visual aid: the list below has the same information.",
+    "pending": "Recycling points and air quality are pending a verified data source. They are not shown yet.",
+    "noTiles": "The map background is not configured (VITE_TILE_URL). For now only the markers are shown.",
+    "empty": "There are no published natural areas with a location yet.",
+    "mapLabel": "Map of published natural areas",
+    "listTitle": "Areas on the map"
   },
   "library": {
     "title": "Natural library",

@@ -6,6 +6,7 @@ import { RequireAuth } from "./components/RequireAuth";
 import { restoreSession } from "./lib/session";
 import { CalculatorPage } from "./pages/CalculatorPage";
 import { ChallengesPage } from "./pages/ChallengesPage";
+import { MapPage } from "./pages/MapPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { LegalPage } from "./pages/LegalPage";
@@ -39,6 +40,7 @@ export function App() {
           <Route path="calculadora" element={<CalculatorPage />} />
           <Route path="biblioteca" element={<LibraryPage />} />
           <Route path="retos" element={<ChallengesPage />} />
+          <Route path="mapa" element={<MapPage />} />
           <Route path="privacidad" element={<LegalPage page="privacy" />} />
           <Route path="terminos" element={<LegalPage page="terms" />} />
           <Route

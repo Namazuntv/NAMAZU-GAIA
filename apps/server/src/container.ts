@@ -16,6 +16,11 @@ import { LibraryService } from "./modules/library/library.service.js";
 import type { LibraryRepository } from "./modules/library/library.repository.js";
 import { ChallengeService } from "./modules/challenges/challenge.service.js";
 import type { ChallengeRepository } from "./modules/challenges/challenge.repository.js";
+import {
+  AirQualityService,
+  unconfiguredAirQualitySource,
+  type AirQualitySource,
+} from "./modules/air-quality/air-quality.service.js";
 
 export interface ContainerConfig {
   clientOrigin: string;
@@ -23,6 +28,8 @@ export interface ContainerConfig {
   cookieSecure: boolean;
   rateLimitMax: number;
   rateLimitWindowMs?: number;
+  /** Fuente de calidad del aire. Sin valor, la calidad del aire responde como no disponible. */
+  airQualitySource?: AirQualitySource;
 }
 
 export interface Repositories {
@@ -41,6 +48,7 @@ export interface Container {
   carbon: CarbonService;
   library: LibraryService;
   challenges: ChallengeService;
+  airQuality: AirQualityService;
   tokens: TokenService;
   authLimiter: RequestHandler;
   cookieSecure: boolean;
@@ -75,6 +83,8 @@ export function createContainer(
 
   const challenges = new ChallengeService({ challenges: repos.challenges });
 
+  const airQuality = new AirQualityService(config.airQualitySource ?? unconfiguredAirQualitySource);
+
   const profile = new ProfileService({
     users: repos.users,
     sessions: repos.sessions,
@@ -98,6 +108,7 @@ export function createContainer(
     carbon,
     library,
     challenges,
+    airQuality,
     tokens,
     authLimiter,
     cookieSecure: config.cookieSecure,

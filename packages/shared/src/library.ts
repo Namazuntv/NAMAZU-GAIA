@@ -45,12 +45,20 @@ export const ecosystemFieldsSchema = z.object({
   threats: localizedLong.nullable(),
 });
 
+/** Punto representativo del área (WGS84). Opcional: solo las áreas con ubicación aparecen en el mapa. */
+export const geoPointSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+});
+export type GeoPoint = z.infer<typeof geoPointSchema>;
+
 export const naturalAreaFieldsSchema = z.object({
   name: localizedShort,
   description: localizedLong,
   protectionCategory: shortText,
   countryCode: countryCodeSchema,
   areaKm2: z.number().nonnegative().nullable(),
+  location: geoPointSchema.nullish(),
 });
 
 export const libraryFieldSchemas = {

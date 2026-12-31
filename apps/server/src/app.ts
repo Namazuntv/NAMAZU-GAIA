@@ -10,6 +10,7 @@ import { createProfileRouter } from "./modules/profile/profile.routes.js";
 import { createCarbonRouter } from "./modules/carbon/carbon.routes.js";
 import { createLibraryRouter } from "./modules/library/library.routes.js";
 import { createChallengesRouter } from "./modules/challenges/challenges.routes.js";
+import { createAirQualityRouter } from "./modules/air-quality/air-quality.routes.js";
 
 export interface AppOptions {
   clientOrigin: string;
@@ -35,6 +36,7 @@ export function createApp({ clientOrigin, container, trustProxy = 0 }: AppOption
   app.use("/api/carbon", createCarbonRouter(container));
   app.use("/api/library", createLibraryRouter(container));
   app.use("/api/challenges", createChallengesRouter(container));
+  app.use("/api/air-quality", createAirQualityRouter(container));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

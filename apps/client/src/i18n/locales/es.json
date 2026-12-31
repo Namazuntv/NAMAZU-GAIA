@@ -9,6 +9,7 @@
     "history": "Historial",
     "library": "Biblioteca",
     "challenges": "Retos",
+    "map": "Mapa",
     "login": "Entrar",
     "logout": "Salir",
     "profile": "Mi perfil",
@@ -197,6 +198,15 @@
     "alreadyChecked": "Hoy ya estaba registrado: no se cuenta dos veces.",
     "completedNow": "¡Reto completado! Ganaste {{points}} puntos.",
     "empty": "Aún no hay retos disponibles."
+  },
+  "map": {
+    "title": "Mapa",
+    "intro": "Áreas naturales con ubicación publicada. El mapa es una ayuda visual: la lista debajo tiene la misma información.",
+    "pending": "Los puntos de reciclaje y la calidad del aire están pendientes de una fuente de datos verificada. Todavía no se muestran.",
+    "noTiles": "El fondo del mapa no está configurado (VITE_TILE_URL). Por ahora solo se ven los marcadores.",
+    "empty": "Aún no hay áreas naturales publicadas con ubicación.",
+    "mapLabel": "Mapa de áreas naturales publicadas",
+    "listTitle": "Áreas en el mapa"
   },
   "library": {
     "title": "Biblioteca natural",
