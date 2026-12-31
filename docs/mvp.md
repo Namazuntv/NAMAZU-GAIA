@@ -4,16 +4,16 @@ Este documento congela el alcance del MVP (fase 0). Lo que no esté aquí va al 
 
 ## Incluido en el MVP
 
-| Área | Qué incluye |
-|---|---|
-| Cuenta | Registro, login, logout, recuperación de contraseña por correo, refresh token en cookie `httpOnly`, exportar y borrar cuenta |
-| Perfil | Nombre, país de residencia, preferencias (idioma, tema) |
-| Calculadora | Transporte, energía, alimentación y residuos. Resultado en kg CO₂e, con fuente y año de cada factor |
-| Historial | Lista de cálculos y gráfica de evolución (Recharts) |
-| Biblioteca natural | Fichas de ecosistemas, especies y áreas protegidas, con búsqueda y filtros por tipo y región. Cada ficha tiene fuente y fecha de revisión |
-| Idioma | Interfaz y contenido en español e inglés, con selector |
-| Accesibilidad y diseño | WCAG 2.1 AA, modo claro y oscuro, responsive |
-| Legal | Política de privacidad y términos de uso (texto en borrador, requiere revisión legal) |
+| Área                   | Qué incluye                                                                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Cuenta                 | Registro, login, logout, recuperación de contraseña por correo, refresh token en cookie `httpOnly`, exportar y borrar cuenta              |
+| Perfil                 | Nombre, país de residencia, preferencias (idioma, tema)                                                                                   |
+| Calculadora            | Transporte, energía, alimentación y residuos. Resultado en kg CO₂e, con fuente y año de cada factor                                       |
+| Historial              | Lista de cálculos y gráfica de evolución (Recharts)                                                                                       |
+| Biblioteca natural     | Fichas de ecosistemas, especies y áreas protegidas, con búsqueda y filtros por tipo y región. Cada ficha tiene fuente y fecha de revisión |
+| Idioma                 | Interfaz y contenido en español e inglés, con selector                                                                                    |
+| Accesibilidad y diseño | WCAG 2.1 AA, modo claro y oscuro, responsive                                                                                              |
+| Legal                  | Política de privacidad y términos de uso (texto en borrador, requiere revisión legal)                                                     |
 
 ## Fuera del MVP (backlog)
 

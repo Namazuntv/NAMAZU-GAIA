@@ -1,0 +1,31 @@
+{
+  "app": {
+    "name": "NAMAZU-GAIA",
+    "tagline": "Measure your carbon footprint and discover the nature around you."
+  },
+  "nav": {
+    "home": "Home",
+    "calculator": "Calculator",
+    "history": "History",
+    "library": "Library",
+    "login": "Sign in",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "home": {
+    "title": "Your footprint, your planet",
+    "cta": "Get started",
+    "cards": {
+      "calculate": "Calculate your footprint",
+      "history": "Review your history",
+      "explore": "Explore nature"
+    }
+  },
+  "status": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Retry"
+  }
+}

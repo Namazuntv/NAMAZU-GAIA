@@ -1,0 +1,6 @@
+dist
+coverage
+node_modules
+pnpm-lock.yaml
+apps/server/src/modules/carbon/data/emission-factors.seed.json
+PLAN.md

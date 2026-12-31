@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, tipos, pruebas y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+    env:
+      MONGODB_URI: mongodb://localhost:27017/namazu-gaia-test
+      JWT_SECRET: ci-secret-with-more-than-thirty-two-chars
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Formato
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Tipos
+        run: pnpm typecheck
+
+      - name: Build (shared primero)
+        run: pnpm build
+
+      - name: Pruebas con cobertura
+        run: pnpm test:coverage
+
+      - name: Auditoría de dependencias (OWASP A06)
+        run: pnpm audit --prod --audit-level=high
+
+  docker:
+    name: Imágenes Docker compilan
+    runs-on: ubuntu-latest
+    needs: quality
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infra/docker/server.Dockerfile -t namazu-server .
+      - run: docker build -f infra/docker/client.Dockerfile -t namazu-client .

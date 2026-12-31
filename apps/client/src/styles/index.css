@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Modo oscuro activado con la clase "dark" en <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bosque: #1f6f50;
+  --color-bosque-600: #185a41;
+  --color-menta: #8fd6b0;
+  --color-tierra: #b5793e;
+  --color-agua: #2b7a9b;
+
+  --color-bg: #faf8f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1eee7;
+  --color-fg: #1d2420;
+  --color-fg-muted: #4a554f;
+  --color-line: #d8d3c6;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+.dark {
+  --color-bg: #0f1613;
+  --color-surface: #17221d;
+  --color-surface-muted: #1f2d26;
+  --color-fg: #eef3ef;
+  --color-fg-muted: #b8c5bd;
+  --color-line: #2c3d34;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
+}

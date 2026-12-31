@@ -4,12 +4,12 @@ Cada factor guardado en la base de datos conserva su fuente, año de vigencia y 
 
 ## Resumen
 
-| Categoría | Fuente | Versión usada | Licencia | Cobertura | Estado |
-|---|---|---|---|---|---|
-| Transporte | DESNZ (antes Defra), GHG Conversion Factors for Company Reporting | 2026, flat format v1.2 (revisado) | Open Government Licence v3.0 | Global (factores publicados para Reino Unido, aplicables como referencia) | Incluida |
-| Residuos | DESNZ, categoría "Waste disposal" | 2026 | OGL v3.0 | Global | Incluida |
-| Energía | Ember, Yearly Electricity Data (generación, intensidad de emisiones) | Datos hasta 2025 | CC BY 4.0 | Más de 200 áreas, por país | Incluida |
-| Alimentación | Poore & Nemecek (2018), publicado por Our World in Data | Sin versión fija | Ambigua (ver abajo) | Global, por producto | **Pendiente de verificar licencia** |
+| Categoría    | Fuente                                                               | Versión usada                     | Licencia                     | Cobertura                                                                 | Estado                              |
+| ------------ | -------------------------------------------------------------------- | --------------------------------- | ---------------------------- | ------------------------------------------------------------------------- | ----------------------------------- |
+| Transporte   | DESNZ (antes Defra), GHG Conversion Factors for Company Reporting    | 2026, flat format v1.2 (revisado) | Open Government Licence v3.0 | Global (factores publicados para Reino Unido, aplicables como referencia) | Incluida                            |
+| Residuos     | DESNZ, categoría "Waste disposal"                                    | 2026                              | OGL v3.0                     | Global                                                                    | Incluida                            |
+| Energía      | Ember, Yearly Electricity Data (generación, intensidad de emisiones) | Datos hasta 2025                  | CC BY 4.0                    | Más de 200 áreas, por país                                                | Incluida                            |
+| Alimentación | Poore & Nemecek (2018), publicado por Our World in Data              | Sin versión fija                  | Ambigua (ver abajo)          | Global, por producto                                                      | **Pendiente de verificar licencia** |
 
 ## Atribución obligatoria
 

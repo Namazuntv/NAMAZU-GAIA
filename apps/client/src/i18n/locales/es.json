@@ -1,0 +1,31 @@
+{
+  "app": {
+    "name": "NAMAZU-GAIA",
+    "tagline": "Mide tu huella de carbono y descubre la naturaleza que te rodea."
+  },
+  "nav": {
+    "home": "Inicio",
+    "calculator": "Calculadora",
+    "history": "Historial",
+    "library": "Biblioteca",
+    "login": "Entrar",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro"
+  },
+  "home": {
+    "title": "Tu huella, tu planeta",
+    "cta": "Empezar",
+    "cards": {
+      "calculate": "Calcula tu huella",
+      "history": "Revisa tu historial",
+      "explore": "Explora la naturaleza"
+    }
+  },
+  "status": {
+    "loading": "Cargando…",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "retry": "Reintentar"
+  }
+}

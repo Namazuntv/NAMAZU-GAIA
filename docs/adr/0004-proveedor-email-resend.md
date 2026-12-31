@@ -8,11 +8,11 @@ La recuperación de contraseña necesita enviar correos transaccionales. El pres
 
 ## Opciones consideradas
 
-| Opción | Plan gratuito | Motivo de descarte o elección |
-|---|---|---|
+| Opción     | Plan gratuito                                        | Motivo de descarte o elección                                    |
+| ---------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
 | **Resend** | 3.000 correos al mes, máximo 100 al día, sin tarjeta | **Elegida**: volumen de recuperación muy bajo, SDK de TypeScript |
-| Brevo | 300 correos al día compartidos con marketing | Sello "Sent with Brevo" en el plan gratuito |
-| SendGrid | Solo prueba de 60 días | Sin plan gratuito permanente desde 2025 |
+| Brevo      | 300 correos al día compartidos con marketing         | Sello "Sent with Brevo" en el plan gratuito                      |
+| SendGrid   | Solo prueba de 60 días                               | Sin plan gratuito permanente desde 2025                          |
 
 ## Decisión
 
