@@ -95,7 +95,7 @@
     "account": "Account details",
     "preferences": "Preferences",
     "country": "Country of residence",
-    "countryHint": "Used to choose emission factors for your country. Two-letter ISO code, for example MX.",
+    "countryHint": "Used to choose emission factors for your country.",
     "save": "Save changes",
     "saved": "Profile updated.",
     "data": {
@@ -109,6 +109,71 @@
       "password": "Confirm with your password",
       "submit": "Delete my account",
       "done": "Your account was deleted."
+    }
+  },
+  "carbon": {
+    "title": "Footprint calculator",
+    "intro": "Enter what you consumed this month. The result updates on its own. It is an approximate estimate, not an exact measurement.",
+    "categoryGroup": "Categories",
+    "categories": {
+      "transport": "Transport",
+      "energy": "Energy",
+      "food": "Food",
+      "waste": "Waste"
+    },
+    "country": "Country for the factors",
+    "countryHint": "Electricity depends on the country. If there is no data for your country, we use the global average and tell you.",
+    "globalAverage": "Global average",
+    "noCountry": "Not specified",
+    "result": "Result",
+    "total": "Estimated total",
+    "totalUnit": "kg CO₂e per month",
+    "breakdownSummary": "Total {{total}} kg CO₂e split by category",
+    "globalNotice": "Some factor uses the global average because there is no data for your country.",
+    "pendingNotice": "The food factors have a license pending verification: they are indicative only.",
+    "detail": "See detail per item",
+    "table": {
+      "item": "Item",
+      "quantity": "Quantity",
+      "kg": "kg CO₂e",
+      "source": "Source"
+    },
+    "fallbackLine": "Global average",
+    "lineSource": "Source: {{source}} ({{year}})",
+    "fixFields": "Check the highlighted fields to see the result.",
+    "empty": "Enter at least one amount to see the result.",
+    "invalidAmount": "Use a positive number within the limit.",
+    "invalidPeriod": "Choose a valid month.",
+    "period": "Calculation month",
+    "save": "Save calculation",
+    "saved": "Calculation saved.",
+    "viewHistory": "View history",
+    "loginToSave": "Sign in to save your calculations and see them in your history.",
+    "kg": "kg CO₂e",
+    "sources": {
+      "title": "Factor sources",
+      "verified": "License verified",
+      "pending": "License pending",
+      "link": "View source",
+      "newWindow": "opens in a new window"
+    },
+    "history": {
+      "title": "History",
+      "empty": "You have no saved calculations yet.",
+      "goCalculator": "Go to the calculator",
+      "monthly": "Total per month",
+      "monthlyCaption": "Estimated total per month, in kg CO₂e",
+      "chartLabel": "Line chart: estimated total per month in kg CO₂e",
+      "entries": "Saved calculations",
+      "period": "Month",
+      "savedOn": "Saved on",
+      "country": "Country",
+      "total": "Total",
+      "count": "Calculations",
+      "actions": "Actions",
+      "delete": "Delete",
+      "deleteLabel": "Delete calculation for {{period}}",
+      "deleted": "Calculation deleted."
     }
   },
   "privacy": {

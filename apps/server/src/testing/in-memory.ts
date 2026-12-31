@@ -9,6 +9,13 @@ import type {
 } from "../modules/auth/password-reset.repository.js";
 import type { SessionRecord, SessionRepository } from "../modules/auth/session.repository.js";
 import type {
+  CarbonEntryRepository,
+  NewCarbonEntry,
+  StoredCarbonEntry,
+} from "../modules/carbon/entry.repository.js";
+import type { FactorRepository } from "../modules/carbon/factor.repository.js";
+import type { FactorRecord } from "../modules/carbon/seed.js";
+import type {
   NewUser,
   UserPatch,
   UserRecord,
@@ -16,10 +23,15 @@ import type {
 } from "../modules/users/user.repository.js";
 
 /** Repositorios en memoria para pruebas de servicios y rutas, sin base de datos. */
-export function createInMemoryRepos() {
+export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) {
   const users = new Map<string, UserRecord>();
   const sessions = new Map<string, SessionRecord>();
   const resets = new Map<string, PasswordResetRecord>();
+  const factors = new Map<string, FactorRecord>();
+  const entries = new Map<string, StoredCarbonEntry>();
+
+  const factorKey = (r: FactorRecord) => `${r.id}|${r.country}|${r.sourceYear}`;
+  for (const record of initial.factors ?? []) factors.set(factorKey(record), record);
 
   const userRepo: UserRepository = {
     async findById(id) {
@@ -108,9 +120,56 @@ export function createInMemoryRepos() {
     },
   };
 
+  const factorRepo: FactorRepository = {
+    async upsertMany(records) {
+      for (const r of records) factors.set(factorKey(r), r);
+    },
+    async findAll() {
+      return [...factors.values()];
+    },
+  };
+
+  const entryRepo: CarbonEntryRepository = {
+    async create(input: NewCarbonEntry) {
+      const stored: StoredCarbonEntry = {
+        id: randomUUID(),
+        userId: input.userId,
+        period: input.period,
+        createdAt: new Date().toISOString(),
+        countryCode: input.countryCode,
+        totalKgCo2e: input.totalKgCo2e,
+        byCategory: input.byCategory,
+        lines: input.lines,
+      };
+      entries.set(stored.id, stored);
+      return stored;
+    },
+    async listByUser(userId, limit) {
+      return [...entries.values()]
+        .filter((e) => e.userId === userId)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .slice(0, limit);
+    },
+    async deleteForUser(userId, id) {
+      const entry = entries.get(id);
+      if (!entry || entry.userId !== userId) return false;
+      entries.delete(id);
+      return true;
+    },
+    async deleteAllForUser(userId) {
+      for (const [id, e] of entries) if (e.userId === userId) entries.delete(id);
+    },
+  };
+
   return {
-    repos: { users: userRepo, sessions: sessionRepo, resets: resetRepo },
-    stores: { users, sessions, resets },
+    repos: {
+      users: userRepo,
+      sessions: sessionRepo,
+      resets: resetRepo,
+      carbonFactors: factorRepo,
+      carbonEntries: entryRepo,
+    },
+    stores: { users, sessions, resets, factors, entries },
   };
 }
 

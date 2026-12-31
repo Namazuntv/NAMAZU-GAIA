@@ -41,8 +41,18 @@ export function AppLayout() {
                 {t("nav.home")}
               </Link>
             </li>
+            <li>
+              <Link className="hover:text-fg" to="/calculadora">
+                {t("nav.calculator")}
+              </Link>
+            </li>
             {status === "authenticated" ? (
               <>
+                <li>
+                  <Link className="hover:text-fg" to="/historial">
+                    {t("nav.history")}
+                  </Link>
+                </li>
                 <li>
                   <Link className="hover:text-fg" to="/perfil">
                     {t("nav.profile")}

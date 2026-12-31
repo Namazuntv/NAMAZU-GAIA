@@ -4,7 +4,9 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import { AppLayout } from "./components/AppLayout";
 import { RequireAuth } from "./components/RequireAuth";
 import { restoreSession } from "./lib/session";
+import { CalculatorPage } from "./pages/CalculatorPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
+import { HistoryPage } from "./pages/HistoryPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { ProfilePage } from "./pages/ProfilePage";
@@ -31,6 +33,15 @@ export function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="calculadora" element={<CalculatorPage />} />
+          <Route
+            path="historial"
+            element={
+              <RequireAuth>
+                <HistoryPage />
+              </RequireAuth>
+            }
+          />
           <Route path="entrar" element={<LoginPage />} />
           <Route path="registro" element={<RegisterPage />} />
           <Route path="recuperar" element={<ForgotPasswordPage />} />

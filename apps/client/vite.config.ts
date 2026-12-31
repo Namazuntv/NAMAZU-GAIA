@@ -19,7 +19,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/main.tsx", "src/**/*.test.{ts,tsx}", "src/**/*.d.ts"],
+      exclude: ["src/main.tsx", "src/**/*.test.{ts,tsx}", "src/**/*.d.ts", "src/**/fixtures.ts"],
       // Umbral del 80% sobre la lógica (lib y features). Las páginas se cubren con pruebas de flujo.
       thresholds: {
         "src/lib/**": { lines: 80, functions: 80, branches: 75, statements: 80 },

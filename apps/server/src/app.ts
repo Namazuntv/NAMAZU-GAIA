@@ -7,6 +7,7 @@ import { errorHandler, notFoundHandler } from "./middlewares/error-handler.js";
 import { healthRouter } from "./modules/health/health.routes.js";
 import { createAuthRouter } from "./modules/auth/auth.routes.js";
 import { createProfileRouter } from "./modules/profile/profile.routes.js";
+import { createCarbonRouter } from "./modules/carbon/carbon.routes.js";
 
 export interface AppOptions {
   clientOrigin: string;
@@ -26,6 +27,7 @@ export function createApp({ clientOrigin, container }: AppOptions) {
   app.use("/api", healthRouter);
   app.use("/api/auth", createAuthRouter(container));
   app.use("/api/profile", createProfileRouter(container));
+  app.use("/api/carbon", createCarbonRouter(container));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

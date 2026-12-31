@@ -12,3 +12,4 @@ coverage/
 .idea/
 apps/client/.vite/
 *.tsbuildinfo
+.cache/

@@ -10,7 +10,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "factors:build": "tsx scripts/build-factors.ts"
   },
   "dependencies": {
     "@namazu/shared": "workspace:*",
@@ -35,10 +36,13 @@
     "@types/node": "^22.10.5",
     "@types/supertest": "^6.0.2",
     "@vitest/coverage-v8": "^3.0.0",
+    "csv-parse": "^5.6.0",
+    "i18n-iso-countries": "^7.14.0",
     "mongodb-memory-server": "^10.1.2",
     "supertest": "^7.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "xlsx": "^0.18.5"
   }
 }

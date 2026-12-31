@@ -20,6 +20,8 @@ import {
   updateProfile,
 } from "../features/profile/api";
 import { validateCountry, validateName, type FieldErrors } from "../features/auth/validation";
+import { getCatalog } from "../features/carbon/api";
+import { localeOf, localized } from "../features/carbon/model";
 import { useTheme } from "../theme/ThemeProvider";
 import { useAuthStore } from "../lib/auth-store";
 import { errorMessage } from "../lib/errors";
@@ -63,6 +65,13 @@ function ProfileForm({ user }: { user: PublicUser }) {
   const { t, i18n } = useTranslation();
   const { setTheme } = useTheme();
   const queryClient = useQueryClient();
+  const catalogLocale = localeOf(i18n.resolvedLanguage);
+  const catalog = useQuery({
+    queryKey: ["carbon", "catalog"],
+    queryFn: getCatalog,
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+  const countries = catalog.data?.countries ?? [];
 
   const [name, setName] = useState(user.name);
   const [country, setCountry] = useState(user.countryCode ?? "");
@@ -113,16 +122,33 @@ function ProfileForm({ user }: { user: PublicUser }) {
             error={errors.name ? t(errors.name) : undefined}
           />
           <Field label={t("auth.labels.email")} name="email" value={user.email} readOnly />
-          <Field
-            label={t("profile.country")}
-            name="country"
-            maxLength={2}
-            autoCapitalize="characters"
-            hint={t("profile.countryHint")}
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-            error={errors.country ? t(errors.country) : undefined}
-          />
+          <div className="flex flex-col gap-1">
+            <label htmlFor="profile-country" className="text-sm font-medium">
+              {t("profile.country")}
+            </label>
+            <select
+              id="profile-country"
+              name="country"
+              className="rounded-lg border border-line bg-surface px-3 py-2 text-fg"
+              value={country}
+              aria-invalid={errors.country ? true : undefined}
+              aria-describedby="profile-country-hint"
+              onChange={(e) => setCountry(e.target.value)}
+            >
+              <option value="">{t("carbon.noCountry")}</option>
+              {countries.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {localized(c.name, catalogLocale)}
+                </option>
+              ))}
+            </select>
+            <p id="profile-country-hint" className="text-xs text-fg-muted">
+              {t("profile.countryHint")}
+            </p>
+            {errors.country && (
+              <p className="text-sm font-medium text-tierra">{t(errors.country)}</p>
+            )}
+          </div>
         </fieldset>
 
         <fieldset className="flex flex-col gap-4">

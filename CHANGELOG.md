@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Añadido
 
+- Fase 3: calculadora de huella mensual (transporte, energía, alimentación y residuos) con resultado en vivo, país para los factores (por defecto el del perfil, o promedio global), aviso cuando se usa el promedio global y fuentes con su licencia; cálculos guardados con recálculo en el servidor; historial con gráfica de totales mensuales y tabla equivalente; factores generados desde DESNZ 2026 y Ember 2025 (alimentación desde Poore y Nemecek vía OWID, licencia pendiente de verificar).
 - Fase 0: definición del MVP, wireframes, fuentes de factores de emisión y ADR 0001-0007.
 - Fase 2: registro, login, logout, refresh token rotado en cookie `httpOnly` con detección de reutilización, recuperación de contraseña por correo (Resend, o log en desarrollo), perfil con país y preferencias, exportación y borrado de cuenta; rutas protegidas en el cliente y limitación de intentos por IP.
 - Fase 1: monorepo pnpm, ESLint, Prettier, Husky, lint-staged, commitlint, pruebas base con Vitest, CI en GitHub Actions, Dockerfiles y docker-compose, README y contribución.

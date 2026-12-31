@@ -4,6 +4,9 @@ import { createContainer } from "./container.js";
 import { connectDatabase } from "./db.js";
 import { logger } from "./core/logger.js";
 import { LogMailer, ResendMailer, type Mailer } from "./core/mailer.js";
+import { mongoCarbonEntryRepository } from "./modules/carbon/entry.repository.js";
+import { mongoFactorRepository } from "./modules/carbon/factor.repository.js";
+import { loadSeed, toFactorRecords } from "./modules/carbon/seed.js";
 import { mongoPasswordResetRepository } from "./modules/auth/password-reset.repository.js";
 import { mongoSessionRepository } from "./modules/auth/session.repository.js";
 import { mongoUserRepository } from "./modules/users/user.repository.js";
@@ -11,6 +14,11 @@ import { mongoUserRepository } from "./modules/users/user.repository.js";
 async function main(): Promise<void> {
   const env = loadEnv();
   await connectDatabase(env.MONGODB_URI);
+
+  // Los factores de emisión se cargan desde el JSON versionado en cada arranque (idempotente).
+  const seed = loadSeed();
+  await mongoFactorRepository.upsertMany(toFactorRecords(seed));
+  logger.info({ factors: seed.factors.length }, "Factores de emisión cargados");
 
   const mailer: Mailer = env.RESEND_API_KEY
     ? new ResendMailer(env.RESEND_API_KEY, env.MAIL_FROM)
@@ -27,8 +35,11 @@ async function main(): Promise<void> {
       users: mongoUserRepository,
       sessions: mongoSessionRepository,
       resets: mongoPasswordResetRepository,
+      carbonFactors: mongoFactorRepository,
+      carbonEntries: mongoCarbonEntryRepository,
     },
     mailer,
+    seed,
   );
 
   const app = createApp({ clientOrigin: env.CLIENT_ORIGIN, container });

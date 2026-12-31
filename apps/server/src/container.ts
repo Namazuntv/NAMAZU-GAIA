@@ -6,8 +6,12 @@ import { AuthService } from "./modules/auth/auth.service.js";
 import type { PasswordResetRepository } from "./modules/auth/password-reset.repository.js";
 import type { SessionRepository } from "./modules/auth/session.repository.js";
 import { TokenService } from "./modules/auth/token.service.js";
-import { ProfileService, type UserDataSource } from "./modules/profile/profile.service.js";
+import { ProfileService } from "./modules/profile/profile.service.js";
 import type { UserRepository } from "./modules/users/user.repository.js";
+import { CarbonService } from "./modules/carbon/carbon.service.js";
+import type { CarbonEntryRepository } from "./modules/carbon/entry.repository.js";
+import type { FactorRepository } from "./modules/carbon/factor.repository.js";
+import type { SeedData } from "./modules/carbon/seed.js";
 
 export interface ContainerConfig {
   clientOrigin: string;
@@ -21,11 +25,14 @@ export interface Repositories {
   users: UserRepository;
   sessions: SessionRepository;
   resets: PasswordResetRepository;
+  carbonFactors: FactorRepository;
+  carbonEntries: CarbonEntryRepository;
 }
 
 export interface Container {
   auth: AuthService;
   profile: ProfileService;
+  carbon: CarbonService;
   tokens: TokenService;
   authLimiter: RequestHandler;
   cookieSecure: boolean;
@@ -36,7 +43,7 @@ export function createContainer(
   config: ContainerConfig,
   repos: Repositories,
   mailer: Mailer,
-  dataSources: UserDataSource[] = [],
+  seed: SeedData,
 ): Container {
   const tokens = new TokenService(config.jwtSecret);
 
@@ -49,11 +56,18 @@ export function createContainer(
     clientOrigin: config.clientOrigin,
   });
 
+  const carbon = new CarbonService({
+    factors: repos.carbonFactors,
+    entries: repos.carbonEntries,
+    users: repos.users,
+    seed,
+  });
+
   const profile = new ProfileService({
     users: repos.users,
     sessions: repos.sessions,
     resets: repos.resets,
-    dataSources,
+    dataSources: [carbon.dataSource],
   });
 
   const authLimiter = rateLimit({
@@ -66,5 +80,5 @@ export function createContainer(
     },
   });
 
-  return { auth, profile, tokens, authLimiter, cookieSecure: config.cookieSecure };
+  return { auth, profile, carbon, tokens, authLimiter, cookieSecure: config.cookieSecure };
 }

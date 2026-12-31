@@ -36,3 +36,18 @@ export const requireCustomHeader: RequestHandler = (req, _res, next) => {
   }
   next();
 };
+
+/** Identifica al usuario si envía un token válido; si no, la petición sigue como anónima. */
+export function optionalAuth(tokens: TokenService): RequestHandler {
+  return (req, _res, next) => {
+    const header = req.headers.authorization;
+    if (header?.startsWith("Bearer ")) {
+      try {
+        req.auth = tokens.verifyAccess(header.slice("Bearer ".length));
+      } catch {
+        // Token caducado o inválido: se trata como anónimo, no como error.
+      }
+    }
+    next();
+  };
+}

@@ -1,0 +1,4769 @@
+{
+  "generatedAt": "2026-12-31T21:23:20.406Z",
+  "note": "Generado por scripts/build-factors.ts. No editar a mano.",
+  "sources": [
+    {
+      "id": "desnz-2026",
+      "name": "UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ)",
+      "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+      "year": "2026",
+      "license": "Open Government Licence v3.0",
+      "licenseStatus": "verificada",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: DESNZ, GHG Conversion Factors 2026."
+    },
+    {
+      "id": "ember-2025",
+      "name": "Ember, Yearly Electricity Data",
+      "url": "https://ember-energy.org/data/electricity-data-explorer/",
+      "year": "2025",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verificada",
+      "attribution": "Source: Ember, Yearly Electricity Data (CC BY 4.0)."
+    },
+    {
+      "id": "poore-nemecek-owid",
+      "name": "Poore & Nemecek (2018), processed by Our World in Data",
+      "url": "https://ourworldindata.org/grapher/food-footprints",
+      "year": "2018",
+      "license": "Pendiente de verificar (datos de terceros; ver docs/factores/README.md)",
+      "licenseStatus": "pendiente",
+      "attribution": "Poore, J. & Nemecek, T. (2018). Reducing food's environmental impacts through producers and consumers. Science 360(6392)."
+    }
+  ],
+  "countries": [
+    {
+      "code": "AF",
+      "name": {
+        "es": "Afganistán",
+        "en": "Afghanistan"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "AL",
+      "name": {
+        "es": "Albania",
+        "en": "Albania"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "DE",
+      "name": {
+        "es": "Alemania",
+        "en": "Germany"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "AO",
+      "name": {
+        "es": "Angola",
+        "en": "Angola"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "AG",
+      "name": {
+        "es": "Antigua y Barbuda",
+        "en": "Antigua and Barbuda"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "SA",
+      "name": {
+        "es": "Arabia Saudita",
+        "en": "Saudi Arabia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "DZ",
+      "name": {
+        "es": "Argelia",
+        "en": "Algeria"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "AR",
+      "name": {
+        "es": "Argentina",
+        "en": "Argentina"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "AM",
+      "name": {
+        "es": "Armenia",
+        "en": "Armenia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "AW",
+      "name": {
+        "es": "Aruba",
+        "en": "Aruba"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "AU",
+      "name": {
+        "es": "Australia",
+        "en": "Australia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "AT",
+      "name": {
+        "es": "Austria",
+        "en": "Austria"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "AZ",
+      "name": {
+        "es": "Azerbaiyán",
+        "en": "Azerbaijan"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BS",
+      "name": {
+        "es": "Bahamas",
+        "en": "Bahamas"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BH",
+      "name": {
+        "es": "Bahrein",
+        "en": "Bahrain"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BD",
+      "name": {
+        "es": "Bangladesh",
+        "en": "Bangladesh"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BB",
+      "name": {
+        "es": "Barbados",
+        "en": "Barbados"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BE",
+      "name": {
+        "es": "Bélgica",
+        "en": "Belgium"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BZ",
+      "name": {
+        "es": "Belice",
+        "en": "Belize"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BJ",
+      "name": {
+        "es": "Benin",
+        "en": "Benin"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BY",
+      "name": {
+        "es": "Bielorrusia",
+        "en": "Belarus"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BO",
+      "name": {
+        "es": "Bolivia",
+        "en": "Bolivia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BA",
+      "name": {
+        "es": "Bosnia y Herzegovina",
+        "en": "Bosnia and Herzegovina"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BW",
+      "name": {
+        "es": "Botswana",
+        "en": "Botswana"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BR",
+      "name": {
+        "es": "Brasil",
+        "en": "Brazil"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BN",
+      "name": {
+        "es": "Brunei Darussalam",
+        "en": "Brunei Darussalam"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BG",
+      "name": {
+        "es": "Bulgaria",
+        "en": "Bulgaria"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "BF",
+      "name": {
+        "es": "Burkina Faso",
+        "en": "Burkina Faso"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BI",
+      "name": {
+        "es": "Burundi",
+        "en": "Burundi"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "BT",
+      "name": {
+        "es": "Bután",
+        "en": "Bhutan"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CV",
+      "name": {
+        "es": "Cabo Verde",
+        "en": "Cape Verde"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "KH",
+      "name": {
+        "es": "Camboya",
+        "en": "Cambodia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "CM",
+      "name": {
+        "es": "Camerún",
+        "en": "Cameroon"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CA",
+      "name": {
+        "es": "Canadá",
+        "en": "Canada"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "QA",
+      "name": {
+        "es": "Catar",
+        "en": "Qatar"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TD",
+      "name": {
+        "es": "Chad",
+        "en": "Chad"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CL",
+      "name": {
+        "es": "Chile",
+        "en": "Chile"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "CN",
+      "name": {
+        "es": "China",
+        "en": "People's Republic of China"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "CY",
+      "name": {
+        "es": "Chipre",
+        "en": "Cyprus"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "CO",
+      "name": {
+        "es": "Colombia",
+        "en": "Colombia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KM",
+      "name": {
+        "es": "Comoras",
+        "en": "Comoros"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "CG",
+      "name": {
+        "es": "Congo",
+        "en": "Republic of the Congo"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CD",
+      "name": {
+        "es": "Congo (República Democrática del)",
+        "en": "Democratic Republic of the Congo"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CI",
+      "name": {
+        "es": "Costa de Marfil",
+        "en": "Cote d'Ivoire"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CR",
+      "name": {
+        "es": "Costa Rica",
+        "en": "Costa Rica"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "HR",
+      "name": {
+        "es": "Croacia",
+        "en": "Croatia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "CU",
+      "name": {
+        "es": "Cuba",
+        "en": "Cuba"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "DK",
+      "name": {
+        "es": "Dinamarca",
+        "en": "Denmark"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "DM",
+      "name": {
+        "es": "Dominica",
+        "en": "Dominica"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "EC",
+      "name": {
+        "es": "Ecuador",
+        "en": "Ecuador"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "EG",
+      "name": {
+        "es": "Egipto",
+        "en": "Egypt"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SV",
+      "name": {
+        "es": "El Salvador",
+        "en": "El Salvador"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "AE",
+      "name": {
+        "es": "Emiratos Árabes Unidos",
+        "en": "United Arab Emirates"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "ER",
+      "name": {
+        "es": "Eritrea",
+        "en": "Eritrea"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "SK",
+      "name": {
+        "es": "Eslovaquia",
+        "en": "Slovakia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SI",
+      "name": {
+        "es": "Eslovenia",
+        "en": "Slovenia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "ES",
+      "name": {
+        "es": "España",
+        "en": "Spain"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "US",
+      "name": {
+        "es": "Estados Unidos",
+        "en": "United States of America"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "EE",
+      "name": {
+        "es": "Estonia",
+        "en": "Estonia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SZ",
+      "name": {
+        "es": "Esuatini",
+        "en": "Eswatini"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "ET",
+      "name": {
+        "es": "Etiopía",
+        "en": "Ethiopia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "FJ",
+      "name": {
+        "es": "Fiji",
+        "en": "Fiji"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "PH",
+      "name": {
+        "es": "Filipinas",
+        "en": "Philippines"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "FI",
+      "name": {
+        "es": "Finlandia",
+        "en": "Finland"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "FR",
+      "name": {
+        "es": "Francia",
+        "en": "France"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "GA",
+      "name": {
+        "es": "Gabón",
+        "en": "Gabon"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GM",
+      "name": {
+        "es": "Gambia",
+        "en": "Republic of The Gambia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GE",
+      "name": {
+        "es": "Georgia",
+        "en": "Georgia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "GH",
+      "name": {
+        "es": "Ghana",
+        "en": "Ghana"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GD",
+      "name": {
+        "es": "Granada",
+        "en": "Grenada"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GR",
+      "name": {
+        "es": "Grecia",
+        "en": "Greece"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "GL",
+      "name": {
+        "es": "Groenlandia",
+        "en": "Greenland"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GP",
+      "name": {
+        "es": "Guadalupe",
+        "en": "Guadeloupe"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "GU",
+      "name": {
+        "es": "Guam",
+        "en": "Guam"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GT",
+      "name": {
+        "es": "Guatemala",
+        "en": "Guatemala"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GF",
+      "name": {
+        "es": "Guayana Francesa",
+        "en": "French Guiana"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "GN",
+      "name": {
+        "es": "Guinea",
+        "en": "Guinea"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GW",
+      "name": {
+        "es": "Guinea Bissau",
+        "en": "Guinea-Bissau"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GQ",
+      "name": {
+        "es": "Guinea Ecuatorial",
+        "en": "Equatorial Guinea"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "GY",
+      "name": {
+        "es": "Guyana",
+        "en": "Guyana"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "HT",
+      "name": {
+        "es": "Haití",
+        "en": "Haiti"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "HN",
+      "name": {
+        "es": "Honduras",
+        "en": "Honduras"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "HK",
+      "name": {
+        "es": "Hong Kong",
+        "en": "Hong Kong"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "HU",
+      "name": {
+        "es": "Hungría",
+        "en": "Hungary"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "IN",
+      "name": {
+        "es": "India",
+        "en": "India"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "ID",
+      "name": {
+        "es": "Indonesia",
+        "en": "Indonesia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "IR",
+      "name": {
+        "es": "Irán",
+        "en": "Islamic Republic of Iran"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "IQ",
+      "name": {
+        "es": "Iraq",
+        "en": "Iraq"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "IE",
+      "name": {
+        "es": "Irlanda",
+        "en": "Ireland"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "IS",
+      "name": {
+        "es": "Islandia",
+        "en": "Iceland"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KY",
+      "name": {
+        "es": "Islas Caimán",
+        "en": "Cayman Islands"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CK",
+      "name": {
+        "es": "Islas Cook",
+        "en": "Cook Islands"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "FO",
+      "name": {
+        "es": "Islas Feroe",
+        "en": "Faroe Islands"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "FK",
+      "name": {
+        "es": "Islas Malvinas",
+        "en": "Falkland Islands (Malvinas)"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "SB",
+      "name": {
+        "es": "Islas Salomón",
+        "en": "Solomon Islands"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TC",
+      "name": {
+        "es": "Islas Turcas y Caicos",
+        "en": "Turks and Caicos Islands"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "VG",
+      "name": {
+        "es": "Islas Vírgenes británicas",
+        "en": "Virgin Islands, British"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "VI",
+      "name": {
+        "es": "Islas Vírgenes de los Estados Unidos",
+        "en": "Virgin Islands, U.S."
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "IL",
+      "name": {
+        "es": "Israel",
+        "en": "Israel"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "IT",
+      "name": {
+        "es": "Italia",
+        "en": "Italy"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "JM",
+      "name": {
+        "es": "Jamaica",
+        "en": "Jamaica"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "JP",
+      "name": {
+        "es": "Japón",
+        "en": "Japan"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "JO",
+      "name": {
+        "es": "Jordania",
+        "en": "Jordan"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "KZ",
+      "name": {
+        "es": "Kazajistán",
+        "en": "Kazakhstan"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KE",
+      "name": {
+        "es": "Kenia",
+        "en": "Kenya"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KG",
+      "name": {
+        "es": "Kirguistán",
+        "en": "Kyrgyzstan"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KI",
+      "name": {
+        "es": "Kiribati",
+        "en": "Kiribati"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "KW",
+      "name": {
+        "es": "Kuwait",
+        "en": "Kuwait"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "LS",
+      "name": {
+        "es": "Lesoto",
+        "en": "Lesotho"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "LV",
+      "name": {
+        "es": "Letonia",
+        "en": "Latvia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "LB",
+      "name": {
+        "es": "Líbano",
+        "en": "Lebanon"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "LR",
+      "name": {
+        "es": "Liberia",
+        "en": "Liberia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "LY",
+      "name": {
+        "es": "Libia",
+        "en": "Libya"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "LT",
+      "name": {
+        "es": "Lituania",
+        "en": "Lithuania"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "LU",
+      "name": {
+        "es": "Luxemburgo",
+        "en": "Luxembourg"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MO",
+      "name": {
+        "es": "Macao",
+        "en": "Macao"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MK",
+      "name": {
+        "es": "Macedonia del Norte",
+        "en": "The Republic of North Macedonia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MG",
+      "name": {
+        "es": "Madagascar",
+        "en": "Madagascar"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MY",
+      "name": {
+        "es": "Malasia",
+        "en": "Malaysia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MW",
+      "name": {
+        "es": "Malaui",
+        "en": "Malawi"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MV",
+      "name": {
+        "es": "Maldivas",
+        "en": "Maldives"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "ML",
+      "name": {
+        "es": "Malí",
+        "en": "Mali"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MT",
+      "name": {
+        "es": "Malta",
+        "en": "Malta"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MA",
+      "name": {
+        "es": "Marruecos",
+        "en": "Morocco"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MQ",
+      "name": {
+        "es": "Martinica",
+        "en": "Martinique"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "MU",
+      "name": {
+        "es": "Mauricio",
+        "en": "Mauritius"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MR",
+      "name": {
+        "es": "Mauritania",
+        "en": "Mauritania"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MX",
+      "name": {
+        "es": "México",
+        "en": "Mexico"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MD",
+      "name": {
+        "es": "Moldavia",
+        "en": "Moldova, Republic of"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MN",
+      "name": {
+        "es": "Mongolia",
+        "en": "Mongolia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "ME",
+      "name": {
+        "es": "Montenegro",
+        "en": "Montenegro"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "MS",
+      "name": {
+        "es": "Montserrat",
+        "en": "Montserrat"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MZ",
+      "name": {
+        "es": "Mozambique",
+        "en": "Mozambique"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "MM",
+      "name": {
+        "es": "Myanmar",
+        "en": "Myanmar"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "NA",
+      "name": {
+        "es": "Namibia",
+        "en": "Namibia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "NR",
+      "name": {
+        "es": "Nauru",
+        "en": "Nauru"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "NP",
+      "name": {
+        "es": "Nepal",
+        "en": "Nepal"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "NI",
+      "name": {
+        "es": "Nicaragua",
+        "en": "Nicaragua"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "NE",
+      "name": {
+        "es": "Níger",
+        "en": "Niger"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "NG",
+      "name": {
+        "es": "Nigeria",
+        "en": "Nigeria"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "NO",
+      "name": {
+        "es": "Noruega",
+        "en": "Norway"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "NC",
+      "name": {
+        "es": "Nueva Caledonia",
+        "en": "New Caledonia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "NZ",
+      "name": {
+        "es": "Nueva Zelanda",
+        "en": "New Zealand"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "OM",
+      "name": {
+        "es": "Omán",
+        "en": "Oman"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "NL",
+      "name": {
+        "es": "Países Bajos",
+        "en": "Netherlands"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "PK",
+      "name": {
+        "es": "Pakistán",
+        "en": "Pakistan"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "PS",
+      "name": {
+        "es": "Palestina",
+        "en": "State of Palestine"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "PA",
+      "name": {
+        "es": "Panamá",
+        "en": "Panama"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "PG",
+      "name": {
+        "es": "Papua Nueva Guinea",
+        "en": "Papua New Guinea"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "PY",
+      "name": {
+        "es": "Paraguay",
+        "en": "Paraguay"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "PE",
+      "name": {
+        "es": "Perú",
+        "en": "Peru"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "PF",
+      "name": {
+        "es": "Polinesia Francesa",
+        "en": "French Polynesia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "PL",
+      "name": {
+        "es": "Polonia",
+        "en": "Poland"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "PT",
+      "name": {
+        "es": "Portugal",
+        "en": "Portugal"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "PR",
+      "name": {
+        "es": "Puerto Rico",
+        "en": "Puerto Rico"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "GB",
+      "name": {
+        "es": "Reino Unido",
+        "en": "United Kingdom"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SY",
+      "name": {
+        "es": "República Árabe Siria",
+        "en": "Syrian Arab Republic"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "CF",
+      "name": {
+        "es": "República Centroafricana",
+        "en": "Central African Republic"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "CZ",
+      "name": {
+        "es": "República Checa",
+        "en": "Czech Republic"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KR",
+      "name": {
+        "es": "República de Corea",
+        "en": "South Korea"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "LA",
+      "name": {
+        "es": "República Democrática Popular de Lao",
+        "en": "Lao People's Democratic Republic"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "DO",
+      "name": {
+        "es": "República Dominicana",
+        "en": "Dominican Republic"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KP",
+      "name": {
+        "es": "República Popular Democrática de Corea",
+        "en": "North Korea"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "RE",
+      "name": {
+        "es": "Reunión",
+        "en": "Reunion"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "RW",
+      "name": {
+        "es": "Ruanda",
+        "en": "Rwanda"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "RO",
+      "name": {
+        "es": "Rumanía",
+        "en": "Romania"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "RU",
+      "name": {
+        "es": "Rusia",
+        "en": "Russian Federation"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "KN",
+      "name": {
+        "es": "Saint Kitts y Nevis",
+        "en": "Saint Kitts and Nevis"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "WS",
+      "name": {
+        "es": "Samoa",
+        "en": "Samoa"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "AS",
+      "name": {
+        "es": "Samoa Americana",
+        "en": "American Samoa"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "PM",
+      "name": {
+        "es": "San Pedro y Miquelón",
+        "en": "Saint Pierre and Miquelon"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "VC",
+      "name": {
+        "es": "San Vicente y las Granadinas",
+        "en": "Saint Vincent and the Grenadines"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "LC",
+      "name": {
+        "es": "Santa Lucía",
+        "en": "Saint Lucia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "ST",
+      "name": {
+        "es": "Santo Tomé y Príncipe",
+        "en": "Sao Tome and Principe"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "SN",
+      "name": {
+        "es": "Senegal",
+        "en": "Senegal"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "RS",
+      "name": {
+        "es": "Serbia",
+        "en": "Serbia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SC",
+      "name": {
+        "es": "Seychelles",
+        "en": "Seychelles"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "SL",
+      "name": {
+        "es": "Sierra Leona",
+        "en": "Sierra Leone"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "SG",
+      "name": {
+        "es": "Singapur",
+        "en": "Singapore"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SO",
+      "name": {
+        "es": "Somalia",
+        "en": "Somalia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "LK",
+      "name": {
+        "es": "Sri Lanka",
+        "en": "Sri Lanka"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "ZA",
+      "name": {
+        "es": "Sudáfrica",
+        "en": "South Africa"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SD",
+      "name": {
+        "es": "Sudán",
+        "en": "Sudan"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "SS",
+      "name": {
+        "es": "Sudán del Sur",
+        "en": "South Sudan"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "SE",
+      "name": {
+        "es": "Suecia",
+        "en": "Sweden"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "CH",
+      "name": {
+        "es": "Suiza",
+        "en": "Switzerland"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "SR",
+      "name": {
+        "es": "Suriname",
+        "en": "Suriname"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TH",
+      "name": {
+        "es": "Tailandia",
+        "en": "Thailand"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "TW",
+      "name": {
+        "es": "Taiwán",
+        "en": "Taiwan, Province of China"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "TZ",
+      "name": {
+        "es": "Tanzania",
+        "en": "United Republic of Tanzania"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TJ",
+      "name": {
+        "es": "Tayikistán",
+        "en": "Tajikistan"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "TG",
+      "name": {
+        "es": "Togo",
+        "en": "Togo"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TO",
+      "name": {
+        "es": "Tonga",
+        "en": "Tonga"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TT",
+      "name": {
+        "es": "Trinidad y Tobago",
+        "en": "Trinidad and Tobago"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TN",
+      "name": {
+        "es": "Túnez",
+        "en": "Tunisia"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "TM",
+      "name": {
+        "es": "Turkmenistán",
+        "en": "Turkmenistan"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "TR",
+      "name": {
+        "es": "Turquía",
+        "en": "Türkiye"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "UA",
+      "name": {
+        "es": "Ucrania",
+        "en": "Ukraine"
+      },
+      "electricityYear": "2022"
+    },
+    {
+      "code": "UG",
+      "name": {
+        "es": "Uganda",
+        "en": "Uganda"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "UY",
+      "name": {
+        "es": "Uruguay",
+        "en": "Uruguay"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "UZ",
+      "name": {
+        "es": "Uzbekistán",
+        "en": "Uzbekistan"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "VU",
+      "name": {
+        "es": "Vanuatu",
+        "en": "Vanuatu"
+      },
+      "electricityYear": "2023"
+    },
+    {
+      "code": "VE",
+      "name": {
+        "es": "Venezuela",
+        "en": "Venezuela"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "VN",
+      "name": {
+        "es": "Vietnam",
+        "en": "Vietnam"
+      },
+      "electricityYear": "2025"
+    },
+    {
+      "code": "YE",
+      "name": {
+        "es": "Yemen",
+        "en": "Yemen"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "DJ",
+      "name": {
+        "es": "Yibuti",
+        "en": "Djibouti"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "ZM",
+      "name": {
+        "es": "Zambia",
+        "en": "Zambia"
+      },
+      "electricityYear": "2024"
+    },
+    {
+      "code": "ZW",
+      "name": {
+        "es": "Zimbabue",
+        "en": "Zimbabwe"
+      },
+      "electricityYear": "2024"
+    }
+  ],
+  "factors": [
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AE",
+      "value": 0.469657,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AF",
+      "value": 0.088782,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AG",
+      "value": 0.613079,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AL",
+      "value": 0.026272,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AM",
+      "value": 0.241941,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AO",
+      "value": 0.182961,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AR",
+      "value": 0.34488,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AS",
+      "value": 0.610811,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AT",
+      "value": 0.116605,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AU",
+      "value": 0.517956,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AW",
+      "value": 0.54142,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "AZ",
+      "value": 0.630617,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BA",
+      "value": 0.569323,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BB",
+      "value": 0.548046,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BD",
+      "value": 0.690312,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BE",
+      "value": 0.151262,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BF",
+      "value": 0.489557,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BG",
+      "value": 0.275347,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BH",
+      "value": 0.902477,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BI",
+      "value": 0.175676,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BJ",
+      "value": 0.494588,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BN",
+      "value": 0.893146,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BO",
+      "value": 0.481278,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BR",
+      "value": 0.109218,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BS",
+      "value": 0.645586,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BT",
+      "value": 0.023805,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BW",
+      "value": 0.839403,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BY",
+      "value": 0.314418,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "BZ",
+      "value": 0.166324,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CA",
+      "value": 0.191587,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CD",
+      "value": 0.024169,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CF",
+      "value": 0.03125,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CG",
+      "value": 0.715568,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CH",
+      "value": 0.039049,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CI",
+      "value": 0.398384,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CK",
+      "value": 0.5,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CL",
+      "value": 0.290599,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CM",
+      "value": 0.219859,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CN",
+      "value": 0.528278,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CO",
+      "value": 0.184817,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CR",
+      "value": 0.024588,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CU",
+      "value": 0.632772,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CV",
+      "value": 0.494845,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CY",
+      "value": 0.505196,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "CZ",
+      "value": 0.400829,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "DE",
+      "value": 0.334117,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "DJ",
+      "value": 0.215686,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "DK",
+      "value": 0.111962,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "DM",
+      "value": 0.5375,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "DO",
+      "value": 0.509452,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "DZ",
+      "value": 0.633209,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "EC",
+      "value": 0.158002,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "EE",
+      "value": 0.31856,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "EG",
+      "value": 0.55891,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ER",
+      "value": 0.560924,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ES",
+      "value": 0.154064,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ET",
+      "value": 0.023452,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "FI",
+      "value": 0.058752,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "FJ",
+      "value": 0.2711,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "FK",
+      "value": 0.7,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "FO",
+      "value": 0.361224,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "FR",
+      "value": 0.041224,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GA",
+      "value": 0.524156,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GB",
+      "value": 0.218001,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GD",
+      "value": 0.632,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GE",
+      "value": 0.141753,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GF",
+      "value": 0.250493,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GH",
+      "value": 0.461069,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GL",
+      "value": 0.138103,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GLOBAL",
+      "value": 0.458957,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GM",
+      "value": 0.591944,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GN",
+      "value": 0.178937,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GP",
+      "value": 0.481633,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GQ",
+      "value": 0.640803,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GR",
+      "value": 0.324735,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GT",
+      "value": 0.299686,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GU",
+      "value": 0.600426,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GW",
+      "value": 0.616279,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "GY",
+      "value": 0.62845,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "HK",
+      "value": 0.672881,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "HN",
+      "value": 0.322162,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "HR",
+      "value": 0.158517,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "HT",
+      "value": 0.431942,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "HU",
+      "value": 0.161994,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ID",
+      "value": 0.705326,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "IE",
+      "value": 0.261386,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "IL",
+      "value": 0.49285,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "IN",
+      "value": 0.66568,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "IQ",
+      "value": 0.682329,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "IR",
+      "value": 0.655568,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "IS",
+      "value": 0.027756,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "IT",
+      "value": 0.284948,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "JM",
+      "value": 0.549525,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "JO",
+      "value": 0.489941,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "JP",
+      "value": 0.473735,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KE",
+      "value": 0.091943,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KG",
+      "value": 0.079672,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KH",
+      "value": 0.498761,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KI",
+      "value": 0.47619,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KM",
+      "value": 0.62,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KN",
+      "value": 0.615044,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KP",
+      "value": 0.340615,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KR",
+      "value": 0.417659,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KW",
+      "value": 0.634501,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KY",
+      "value": 0.638691,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "KZ",
+      "value": 0.811603,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LA",
+      "value": 0.232087,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LB",
+      "value": 0.391198,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LC",
+      "value": 0.645729,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LK",
+      "value": 0.352181,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LR",
+      "value": 0.305085,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LS",
+      "value": 0.053571,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LT",
+      "value": 0.138142,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LU",
+      "value": 0.111174,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LV",
+      "value": 0.134896,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "LY",
+      "value": 0.806441,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MA",
+      "value": 0.576965,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MD",
+      "value": 0.455472,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ME",
+      "value": 0.274897,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MG",
+      "value": 0.393727,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MK",
+      "value": 0.467332,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ML",
+      "value": 0.533622,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MM",
+      "value": 0.479816,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MN",
+      "value": 0.798193,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MO",
+      "value": 0.470215,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MQ",
+      "value": 0.513862,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MR",
+      "value": 0.497443,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MS",
+      "value": 0.583333,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MT",
+      "value": 0.483393,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MU",
+      "value": 0.62981,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MV",
+      "value": 0.589888,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MW",
+      "value": 0.055907,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MX",
+      "value": 0.481442,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MY",
+      "value": 0.601309,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "MZ",
+      "value": 0.128042,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NA",
+      "value": 0.051567,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NC",
+      "value": 0.55689,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NE",
+      "value": 0.602817,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NG",
+      "value": 0.424749,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NI",
+      "value": 0.295213,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NL",
+      "value": 0.253645,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NO",
+      "value": 0.028073,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NP",
+      "value": 0.024442,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NR",
+      "value": 0.509434,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "NZ",
+      "value": 0.096178,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "OM",
+      "value": 0.506081,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PA",
+      "value": 0.216543,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PE",
+      "value": 0.235437,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PF",
+      "value": 0.409207,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PG",
+      "value": 0.512482,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PH",
+      "value": 0.569149,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PK",
+      "value": 0.308771,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PL",
+      "value": 0.590814,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PM",
+      "value": 0.66,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PR",
+      "value": 0.641705,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PS",
+      "value": 0.395437,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PT",
+      "value": 0.1278,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "PY",
+      "value": 0.024802,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "QA",
+      "value": 0.581704,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "RE",
+      "value": 0.3891,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "RO",
+      "value": 0.259181,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "RS",
+      "value": 0.693363,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "RU",
+      "value": 0.446882,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "RW",
+      "value": 0.361947,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SA",
+      "value": 0.675563,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SB",
+      "value": 0.573913,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SC",
+      "value": 0.616197,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SD",
+      "value": 0.152398,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SE",
+      "value": 0.035579,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SG",
+      "value": 0.496965,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SI",
+      "value": 0.182938,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SK",
+      "value": 0.095276,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SL",
+      "value": 0.054608,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SN",
+      "value": 0.506906,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SO",
+      "value": 0.415631,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SR",
+      "value": 0.321531,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SS",
+      "value": 0.611765,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ST",
+      "value": 0.569892,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SV",
+      "value": 0.095142,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SY",
+      "value": 0.657009,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "SZ",
+      "value": 0.11878,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TC",
+      "value": 0.642857,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TD",
+      "value": 0.542529,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TG",
+      "value": 0.352064,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TH",
+      "value": 0.525878,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TJ",
+      "value": 0.072608,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TM",
+      "value": 1.305626,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TN",
+      "value": 0.544511,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TO",
+      "value": 0.5,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TR",
+      "value": 0.475776,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TT",
+      "value": 0.679332,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TW",
+      "value": 0.633584,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "TZ",
+      "value": 0.326381,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "UA",
+      "value": 0.250525,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2022"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "UG",
+      "value": 0.05818,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "US",
+      "value": 0.384403,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "UY",
+      "value": 0.079813,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "UZ",
+      "value": 0.996529,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "VC",
+      "value": 0.537037,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "VE",
+      "value": 0.085908,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "VG",
+      "value": 0.647399,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "VI",
+      "value": 0.641593,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "VN",
+      "value": 0.458945,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "VU",
+      "value": 0.506329,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2023"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "WS",
+      "value": 0.4,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "YE",
+      "value": 0.551244,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ZA",
+      "value": 0.698914,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2025"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ZM",
+      "value": 0.125283,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.electricity",
+      "category": "energy",
+      "country": "ZW",
+      "value": 0.370957,
+      "unit": "kWh",
+      "label": {
+        "es": "Electricidad de la red",
+        "en": "Grid electricity"
+      },
+      "sourceId": "ember-2025",
+      "sourceYear": "2024"
+    },
+    {
+      "id": "energy.natural-gas",
+      "category": "energy",
+      "country": "GLOBAL",
+      "value": 0.18231,
+      "unit": "kWh",
+      "label": {
+        "es": "Gas natural (calefacción y cocina)",
+        "en": "Natural gas (heating and cooking)"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "food.apples",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 0.43,
+      "unit": "kg",
+      "label": {
+        "es": "Manzanas",
+        "en": "Apples"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.bananas",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 0.86,
+      "unit": "kg",
+      "label": {
+        "es": "Plátanos",
+        "en": "Bananas"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.beef",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 99.48,
+      "unit": "kg",
+      "label": {
+        "es": "Carne de res",
+        "en": "Beef"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.cheese",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 23.88,
+      "unit": "kg",
+      "label": {
+        "es": "Queso",
+        "en": "Cheese"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.eggs",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 4.67,
+      "unit": "kg",
+      "label": {
+        "es": "Huevos",
+        "en": "Eggs"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.farmed-fish",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 13.63,
+      "unit": "kg",
+      "label": {
+        "es": "Pescado de granja",
+        "en": "Farmed fish"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.lamb",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 39.72,
+      "unit": "kg",
+      "label": {
+        "es": "Cordero",
+        "en": "Lamb"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.milk",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 3.15,
+      "unit": "kg",
+      "label": {
+        "es": "Leche",
+        "en": "Milk"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.pork",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 12.31,
+      "unit": "kg",
+      "label": {
+        "es": "Cerdo",
+        "en": "Pork"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.potatoes",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 0.46,
+      "unit": "kg",
+      "label": {
+        "es": "Papas",
+        "en": "Potatoes"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.poultry",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 9.87,
+      "unit": "kg",
+      "label": {
+        "es": "Pollo",
+        "en": "Poultry"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.rice",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 4.45,
+      "unit": "kg",
+      "label": {
+        "es": "Arroz",
+        "en": "Rice"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.tofu",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 3.16,
+      "unit": "kg",
+      "label": {
+        "es": "Tofu",
+        "en": "Tofu"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.tomatoes",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 2.09,
+      "unit": "kg",
+      "label": {
+        "es": "Tomates",
+        "en": "Tomatoes"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.vegetables",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 0.53,
+      "unit": "kg",
+      "label": {
+        "es": "Otras verduras",
+        "en": "Other vegetables"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "food.wheat",
+      "category": "food",
+      "country": "GLOBAL",
+      "value": 1.57,
+      "unit": "kg",
+      "label": {
+        "es": "Trigo y centeno",
+        "en": "Wheat and rye"
+      },
+      "sourceId": "poore-nemecek-owid",
+      "sourceYear": "2010"
+    },
+    {
+      "id": "transport.bus",
+      "category": "transport",
+      "country": "GLOBAL",
+      "value": 0.10151,
+      "unit": "km",
+      "label": {
+        "es": "Autobús urbano",
+        "en": "Local bus"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "transport.car-diesel",
+      "category": "transport",
+      "country": "GLOBAL",
+      "value": 0.17265,
+      "unit": "km",
+      "label": {
+        "es": "Auto diésel (tamaño medio)",
+        "en": "Diesel car (average size)"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "transport.car-hybrid",
+      "category": "transport",
+      "country": "GLOBAL",
+      "value": 0.12961,
+      "unit": "km",
+      "label": {
+        "es": "Auto híbrido (tamaño medio)",
+        "en": "Hybrid car (average size)"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "transport.car-petrol",
+      "category": "transport",
+      "country": "GLOBAL",
+      "value": 0.16152,
+      "unit": "km",
+      "label": {
+        "es": "Auto de gasolina (tamaño medio)",
+        "en": "Petrol car (average size)"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "transport.flight-long",
+      "category": "transport",
+      "country": "GLOBAL",
+      "value": 0.06926,
+      "unit": "km",
+      "label": {
+        "es": "Vuelo de larga distancia (clase turista)",
+        "en": "Long-haul flight (economy)"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "transport.flight-short",
+      "category": "transport",
+      "country": "GLOBAL",
+      "value": 0.07435,
+      "unit": "km",
+      "label": {
+        "es": "Vuelo de corta distancia (clase turista)",
+        "en": "Short-haul flight (economy)"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "transport.train",
+      "category": "transport",
+      "country": "GLOBAL",
+      "value": 0.03092,
+      "unit": "km",
+      "label": {
+        "es": "Tren nacional",
+        "en": "National rail"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "waste.compost",
+      "category": "waste",
+      "country": "GLOBAL",
+      "value": 0.009007,
+      "unit": "kg",
+      "label": {
+        "es": "Residuos orgánicos a compostaje",
+        "en": "Organic waste to composting"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "waste.landfill",
+      "category": "waste",
+      "country": "GLOBAL",
+      "value": 0.49729,
+      "unit": "kg",
+      "label": {
+        "es": "Residuos al relleno sanitario (mezclados)",
+        "en": "Mixed waste to landfill"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    },
+    {
+      "id": "waste.recycling-paper",
+      "category": "waste",
+      "country": "GLOBAL",
+      "value": 0.004654,
+      "unit": "kg",
+      "label": {
+        "es": "Papel y cartón para reciclar",
+        "en": "Paper and board for recycling"
+      },
+      "sourceId": "desnz-2026",
+      "sourceYear": "2026"
+    }
+  ]
+}
