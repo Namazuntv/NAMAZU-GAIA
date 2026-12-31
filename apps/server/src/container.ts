@@ -14,6 +14,8 @@ import type { FactorRepository } from "./modules/carbon/factor.repository.js";
 import type { SeedData } from "./modules/carbon/seed.js";
 import { LibraryService } from "./modules/library/library.service.js";
 import type { LibraryRepository } from "./modules/library/library.repository.js";
+import { ChallengeService } from "./modules/challenges/challenge.service.js";
+import type { ChallengeRepository } from "./modules/challenges/challenge.repository.js";
 
 export interface ContainerConfig {
   clientOrigin: string;
@@ -30,6 +32,7 @@ export interface Repositories {
   carbonFactors: FactorRepository;
   carbonEntries: CarbonEntryRepository;
   library: LibraryRepository;
+  challenges: ChallengeRepository;
 }
 
 export interface Container {
@@ -37,6 +40,7 @@ export interface Container {
   profile: ProfileService;
   carbon: CarbonService;
   library: LibraryService;
+  challenges: ChallengeService;
   tokens: TokenService;
   authLimiter: RequestHandler;
   cookieSecure: boolean;
@@ -69,11 +73,13 @@ export function createContainer(
 
   const library = new LibraryService(repos.library);
 
+  const challenges = new ChallengeService({ challenges: repos.challenges });
+
   const profile = new ProfileService({
     users: repos.users,
     sessions: repos.sessions,
     resets: repos.resets,
-    dataSources: [carbon.dataSource],
+    dataSources: [carbon.dataSource, challenges.dataSource],
   });
 
   const authLimiter = rateLimit({
@@ -91,6 +97,7 @@ export function createContainer(
     profile,
     carbon,
     library,
+    challenges,
     tokens,
     authLimiter,
     cookieSecure: config.cookieSecure,

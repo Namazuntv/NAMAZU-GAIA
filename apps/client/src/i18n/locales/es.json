@@ -8,6 +8,7 @@
     "calculator": "Calculadora",
     "history": "Historial",
     "library": "Biblioteca",
+    "challenges": "Retos",
     "login": "Entrar",
     "logout": "Salir",
     "profile": "Mi perfil",
@@ -175,6 +176,27 @@
       "deleteLabel": "Borrar cálculo de {{period}}",
       "deleted": "Cálculo borrado."
     }
+  },
+  "challenges": {
+    "title": "Retos",
+    "intro": "Elige una acción, regístrala los días que la cumplas y completa el reto para ganar puntos. Los días se cuentan en UTC.",
+    "anonymousHint": "Puedes explorar los retos sin cuenta. Inicia sesión para registrar tus días y guardar tus puntos.",
+    "summary": "Tu progreso",
+    "points": "Puntos",
+    "currentStreak": "Racha actual",
+    "longestStreak": "Racha más larga",
+    "completedCount": "Retos completados",
+    "days": "{{progress}} de {{target}} días",
+    "progressLabel": "Progreso de {{title}}",
+    "pointsValue": "{{points}} puntos",
+    "checkIn": "Hoy lo hice",
+    "checkedToday": "Registrado hoy",
+    "completed": "Completado",
+    "loginToCheckIn": "Inicia sesión para registrar tus días.",
+    "checkedIn": "Día registrado.",
+    "alreadyChecked": "Hoy ya estaba registrado: no se cuenta dos veces.",
+    "completedNow": "¡Reto completado! Ganaste {{points}} puntos.",
+    "empty": "Aún no hay retos disponibles."
   },
   "library": {
     "title": "Biblioteca natural",

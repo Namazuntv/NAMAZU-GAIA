@@ -8,6 +8,7 @@
     "calculator": "Calculator",
     "history": "History",
     "library": "Library",
+    "challenges": "Challenges",
     "login": "Sign in",
     "logout": "Sign out",
     "profile": "My profile",
@@ -175,6 +176,27 @@
       "deleteLabel": "Delete calculation for {{period}}",
       "deleted": "Calculation deleted."
     }
+  },
+  "challenges": {
+    "title": "Challenges",
+    "intro": "Pick an action, log it on the days you do it, and complete the challenge to earn points. Days are counted in UTC.",
+    "anonymousHint": "You can browse the challenges without an account. Sign in to log your days and keep your points.",
+    "summary": "Your progress",
+    "points": "Points",
+    "currentStreak": "Current streak",
+    "longestStreak": "Longest streak",
+    "completedCount": "Challenges completed",
+    "days": "{{progress}} of {{target}} days",
+    "progressLabel": "Progress of {{title}}",
+    "pointsValue": "{{points}} points",
+    "checkIn": "I did it today",
+    "checkedToday": "Logged today",
+    "completed": "Completed",
+    "loginToCheckIn": "Sign in to log your days.",
+    "checkedIn": "Day logged.",
+    "alreadyChecked": "Today was already logged: it is not counted twice.",
+    "completedNow": "Challenge completed! You earned {{points}} points.",
+    "empty": "There are no challenges available yet."
   },
   "library": {
     "title": "Natural library",

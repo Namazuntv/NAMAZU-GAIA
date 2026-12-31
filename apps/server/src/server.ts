@@ -8,6 +8,8 @@ import { LogMailer, ResendMailer, type Mailer } from "./core/mailer.js";
 import { mongoCarbonEntryRepository } from "./modules/carbon/entry.repository.js";
 import { mongoFactorRepository } from "./modules/carbon/factor.repository.js";
 import { mongoLibraryRepository } from "./modules/library/library.repository.js";
+import { mongoChallengeRepository } from "./modules/challenges/challenge.repository.js";
+import { seedChallenges } from "./modules/challenges/challenge.seed.js";
 import { loadSeed, toFactorRecords } from "./modules/carbon/seed.js";
 import { mongoPasswordResetRepository } from "./modules/auth/password-reset.repository.js";
 import { mongoSessionRepository } from "./modules/auth/session.repository.js";
@@ -22,6 +24,8 @@ async function main(): Promise<void> {
   const seed = loadSeed();
   await mongoFactorRepository.upsertMany(toFactorRecords(seed));
   logger.info({ factors: seed.factors.length }, "Factores de emisión cargados");
+
+  await seedChallenges(mongoChallengeRepository);
 
   const mailer: Mailer = env.RESEND_API_KEY
     ? new ResendMailer(env.RESEND_API_KEY, env.MAIL_FROM)
@@ -41,6 +45,7 @@ async function main(): Promise<void> {
       carbonFactors: mongoFactorRepository,
       carbonEntries: mongoCarbonEntryRepository,
       library: mongoLibraryRepository,
+      challenges: mongoChallengeRepository,
     },
     mailer,
     seed,

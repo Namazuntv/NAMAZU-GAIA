@@ -23,5 +23,5 @@ export function createTestApp(options: { rateLimitMax?: number } = {}) {
     seed,
   );
   const app = createApp({ clientOrigin: TEST_CLIENT_ORIGIN, container });
-  return { app, container, mailer, stores, seed };
+  return { app, container, mailer, stores, seed, repos };
 }

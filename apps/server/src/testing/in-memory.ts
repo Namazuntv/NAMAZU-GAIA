@@ -18,6 +18,11 @@ import type { FactorRecord } from "../modules/carbon/seed.js";
 import type { LibraryRecord, LibraryRepository } from "../modules/library/library.repository.js";
 import { matchesSearch } from "../modules/library/library.search.js";
 import type {
+  ChallengeRecord,
+  ChallengeRepository,
+  CheckInRecord,
+} from "../modules/challenges/challenge.repository.js";
+import type {
   NewUser,
   UserPatch,
   UserRecord,
@@ -32,6 +37,8 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
   const factors = new Map<string, FactorRecord>();
   const entries = new Map<string, StoredCarbonEntry>();
   const libraries = new Map<string, LibraryRecord>();
+  const challenges = new Map<string, { record: ChallengeRecord; active: boolean }>();
+  const checkIns: Array<CheckInRecord & { userId: string }> = [];
 
   const factorKey = (r: FactorRecord) => `${r.id}|${r.country}|${r.sourceYear}`;
   for (const record of initial.factors ?? []) factors.set(factorKey(record), record);
@@ -213,6 +220,42 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
     },
   };
 
+  const challengeRepo: ChallengeRepository = {
+    async upsertChallenge(definition) {
+      const existing = [...challenges.values()].find((c) => c.record.key === definition.key);
+      const id = existing?.record.id ?? randomUUID();
+      challenges.set(id, { record: { id, ...definition }, active: true });
+    },
+    async listActive() {
+      return [...challenges.values()].filter((c) => c.active).map((c) => c.record);
+    },
+    async findActive(id) {
+      const entry = challenges.get(id);
+      return entry?.active ? entry.record : null;
+    },
+    async listCheckIns(userId) {
+      return checkIns
+        .filter((c) => c.userId === userId)
+        .map(({ challengeId, date }) => ({ challengeId, date }));
+    },
+    async addCheckIn(userId, challengeId, date) {
+      if (
+        checkIns.some(
+          (c) => c.userId === userId && c.challengeId === challengeId && c.date === date,
+        )
+      ) {
+        return false;
+      }
+      checkIns.push({ userId, challengeId, date });
+      return true;
+    },
+    async deleteCheckInsForUser(userId) {
+      for (let i = checkIns.length - 1; i >= 0; i -= 1) {
+        if (checkIns[i]?.userId === userId) checkIns.splice(i, 1);
+      }
+    },
+  };
+
   return {
     repos: {
       users: userRepo,
@@ -221,8 +264,9 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
       carbonFactors: factorRepo,
       carbonEntries: entryRepo,
       library: libraryRepo,
+      challenges: challengeRepo,
     },
-    stores: { users, sessions, resets, factors, entries, libraries },
+    stores: { users, sessions, resets, factors, entries, libraries, challenges, checkIns },
   };
 }
 
