@@ -9,6 +9,8 @@
     "history": "Historial",
     "library": "Biblioteca",
     "login": "Entrar",
+    "logout": "Salir",
+    "profile": "Mi perfil",
     "language": "Idioma",
     "theme": "Tema",
     "themeLight": "Claro",
@@ -25,7 +27,91 @@
   },
   "status": {
     "loading": "Cargando…",
+    "waking": "El servidor está despertando; la primera respuesta puede tardar hasta un minuto.",
     "error": "Algo salió mal. Inténtalo de nuevo.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "saved": "Cambios guardados."
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Revisa los datos del formulario.",
+    "BAD_REQUEST": "No se pudo completar la solicitud.",
+    "UNAUTHORIZED": "Correo o contraseña incorrectos, o tu sesión caducó.",
+    "FORBIDDEN": "No tienes permiso para esta acción.",
+    "NOT_FOUND": "No encontramos lo que buscabas.",
+    "CONFLICT": "Ya existe una cuenta con ese correo.",
+    "RATE_LIMITED": "Demasiados intentos. Espera unos minutos.",
+    "INTERNAL": "Error del servidor. Inténtalo más tarde.",
+    "NETWORK": "No hay conexión con el servidor.",
+    "UNKNOWN": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "validation": {
+    "required": "Este campo es obligatorio.",
+    "nameRequired": "Escribe tu nombre.",
+    "nameTooLong": "El nombre es demasiado largo (máximo 80 caracteres).",
+    "emailInvalid": "Escribe un correo válido.",
+    "passwordShort": "La contraseña debe tener al menos 8 caracteres.",
+    "passwordLong": "La contraseña es demasiado larga.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "countryInvalid": "Usa un código de dos letras, por ejemplo MX o ES."
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar",
+      "submit": "Entrar",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "noAccount": "¿No tienes cuenta?",
+      "register": "Crear cuenta"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "submit": "Crear cuenta",
+      "hasAccount": "¿Ya tienes cuenta?",
+      "login": "Entrar",
+      "hint": "Mínimo 8 caracteres."
+    },
+    "forgot": {
+      "title": "Recuperar contraseña",
+      "description": "Escribe tu correo y te enviaremos un enlace para crear una nueva contraseña.",
+      "submit": "Enviar enlace",
+      "sent": "Si la cuenta existe, te enviamos un enlace. Revisa tu bandeja de entrada."
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "submit": "Guardar contraseña",
+      "invalidLink": "Este enlace no es válido. Pide uno nuevo.",
+      "done": "Tu contraseña se actualizó. Ya puedes entrar.",
+      "goLogin": "Ir a entrar",
+      "confirm": "Repite la contraseña"
+    },
+    "labels": {
+      "name": "Nombre",
+      "email": "Correo",
+      "password": "Contraseña",
+      "newPassword": "Nueva contraseña"
+    }
+  },
+  "profile": {
+    "title": "Mi perfil",
+    "account": "Datos de la cuenta",
+    "preferences": "Preferencias",
+    "country": "País de residencia",
+    "countryHint": "Se usa para elegir los factores de emisión de tu país. Dos letras ISO, por ejemplo MX.",
+    "save": "Guardar cambios",
+    "saved": "Perfil actualizado.",
+    "data": {
+      "title": "Tus datos",
+      "description": "Descarga una copia de tu cuenta y de tus cálculos en formato JSON.",
+      "export": "Descargar mis datos"
+    },
+    "delete": {
+      "title": "Borrar cuenta",
+      "description": "Se eliminan tu cuenta y todos tus cálculos. Esta acción no se puede deshacer.",
+      "password": "Confirma con tu contraseña",
+      "submit": "Borrar mi cuenta",
+      "done": "Tu cuenta se borró."
+    }
+  },
+  "privacy": {
+    "retention": "Guardamos solo los datos necesarios para la cuenta y los cálculos."
   }
 }

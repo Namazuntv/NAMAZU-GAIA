@@ -55,9 +55,14 @@ export default tseslint.config(
     },
   },
   {
+    // En pruebas, res.body de Supertest y los JSON de fetch simulados son any por diseño.
     files: ["**/*.test.{ts,tsx}"],
     rules: {
       "no-console": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-argument": "off",
+      "@typescript-eslint/no-unsafe-call": "off",
     },
   },
   eslintConfigPrettier,

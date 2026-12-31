@@ -1,13 +1,49 @@
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { AppLayout } from "./components/AppLayout";
+import { RequireAuth } from "./components/RequireAuth";
+import { restoreSession } from "./lib/session";
+import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { HomePage } from "./pages/HomePage";
+import { LoginPage } from "./pages/LoginPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { RegisterPage } from "./pages/RegisterPage";
+import { ResetPasswordPage } from "./pages/ResetPasswordPage";
+
+/** Al cargar la app intenta restaurar la sesión con la cookie httpOnly. */
+function SessionBootstrap() {
+  useEffect(() => {
+    void restoreSession();
+  }, []);
+  return null;
+}
+
+function NotFoundPage() {
+  const { t } = useTranslation();
+  return <p className="text-lg">{t("errors.NOT_FOUND")}</p>;
+}
 
 export function App() {
   return (
     <BrowserRouter>
+      <SessionBootstrap />
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="entrar" element={<LoginPage />} />
+          <Route path="registro" element={<RegisterPage />} />
+          <Route path="recuperar" element={<ForgotPasswordPage />} />
+          <Route path="restablecer" element={<ResetPasswordPage />} />
+          <Route
+            path="perfil"
+            element={
+              <RequireAuth>
+                <ProfilePage />
+              </RequireAuth>
+            }
+          />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

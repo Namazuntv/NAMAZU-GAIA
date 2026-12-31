@@ -1,10 +1,43 @@
 import { createApp } from "./app.js";
 import { loadEnv } from "./config/env.js";
+import { createContainer } from "./container.js";
+import { connectDatabase } from "./db.js";
 import { logger } from "./core/logger.js";
+import { LogMailer, ResendMailer, type Mailer } from "./core/mailer.js";
+import { mongoPasswordResetRepository } from "./modules/auth/password-reset.repository.js";
+import { mongoSessionRepository } from "./modules/auth/session.repository.js";
+import { mongoUserRepository } from "./modules/users/user.repository.js";
 
-const env = loadEnv();
-const app = createApp(env);
+async function main(): Promise<void> {
+  const env = loadEnv();
+  await connectDatabase(env.MONGODB_URI);
 
-app.listen(env.PORT, () => {
-  logger.info({ port: env.PORT }, "Servidor escuchando");
+  const mailer: Mailer = env.RESEND_API_KEY
+    ? new ResendMailer(env.RESEND_API_KEY, env.MAIL_FROM)
+    : new LogMailer(env.NODE_ENV !== "production");
+
+  const container = createContainer(
+    {
+      clientOrigin: env.CLIENT_ORIGIN,
+      jwtSecret: env.JWT_SECRET,
+      cookieSecure: env.NODE_ENV === "production",
+      rateLimitMax: env.RATE_LIMIT_MAX,
+    },
+    {
+      users: mongoUserRepository,
+      sessions: mongoSessionRepository,
+      resets: mongoPasswordResetRepository,
+    },
+    mailer,
+  );
+
+  const app = createApp({ clientOrigin: env.CLIENT_ORIGIN, container });
+  app.listen(env.PORT, () => {
+    logger.info({ port: env.PORT }, "API escuchando");
+  });
+}
+
+main().catch((err: unknown) => {
+  logger.fatal({ err }, "No se pudo arrancar el servidor");
+  process.exit(1);
 });

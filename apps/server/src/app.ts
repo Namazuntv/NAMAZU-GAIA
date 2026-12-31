@@ -2,17 +2,19 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import type { Env } from "./config/env.js";
+import type { Container } from "./container.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error-handler.js";
 import { healthRouter } from "./modules/health/health.routes.js";
+import { createAuthRouter } from "./modules/auth/auth.routes.js";
+import { createProfileRouter } from "./modules/profile/profile.routes.js";
 
 export interface AppOptions {
   clientOrigin: string;
+  container: Container;
 }
 
 /** Crea la app de Express sin arrancar el servidor. Así se prueba con Supertest. */
-export function createApp(options: Pick<Env, "CLIENT_ORIGIN"> | AppOptions) {
-  const clientOrigin = "clientOrigin" in options ? options.clientOrigin : options.CLIENT_ORIGIN;
+export function createApp({ clientOrigin, container }: AppOptions) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -22,6 +24,8 @@ export function createApp(options: Pick<Env, "CLIENT_ORIGIN"> | AppOptions) {
   app.use(cookieParser());
 
   app.use("/api", healthRouter);
+  app.use("/api/auth", createAuthRouter(container));
+  app.use("/api/profile", createProfileRouter(container));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

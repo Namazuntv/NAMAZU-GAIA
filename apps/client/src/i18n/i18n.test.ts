@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resources } from "./index.js";
+import { resources } from "./index";
 
 /** Cada clave debe existir en español e inglés. */
 function flatKeys(obj: Record<string, unknown>, prefix = ""): string[] {

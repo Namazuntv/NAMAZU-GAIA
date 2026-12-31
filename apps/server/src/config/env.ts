@@ -11,6 +11,7 @@ const envSchema = z.object({
     .default("dev-only-secret-change-me-please-32"),
   RESEND_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().default("NAMAZU-GAIA <no-reply@example.com>"),
+  RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -1,13 +1,22 @@
 import { useTranslation } from "react-i18next";
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, useNavigate } from "react-router";
 import { SUPPORTED_LOCALES, type Locale } from "@namazu/shared";
+import { logout } from "../features/auth/api";
+import { useAuthStore } from "../lib/auth-store";
 import { useTheme } from "../theme/ThemeProvider";
 import { Button } from "./ui/Button";
 
 export function AppLayout() {
   const { t, i18n } = useTranslation();
   const { theme, setTheme } = useTheme();
+  const navigate = useNavigate();
+  const status = useAuthStore((s) => s.status);
   const currentLocale = (i18n.resolvedLanguage ?? "es") as Locale;
+
+  async function onLogout() {
+    await logout().catch(() => undefined);
+    void navigate("/", { replace: true });
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -26,12 +35,34 @@ export function AppLayout() {
           <Link to="/" className="font-display text-lg font-semibold text-bosque dark:text-menta">
             {t("app.name")}
           </Link>
-          <ul className="flex flex-wrap gap-4 text-sm text-fg-muted">
+          <ul className="flex flex-wrap items-center gap-4 text-sm text-fg-muted">
             <li>
               <Link className="hover:text-fg" to="/">
                 {t("nav.home")}
               </Link>
             </li>
+            {status === "authenticated" ? (
+              <>
+                <li>
+                  <Link className="hover:text-fg" to="/perfil">
+                    {t("nav.profile")}
+                  </Link>
+                </li>
+                <li>
+                  <Button variant="ghost" className="px-2 py-1" onClick={() => void onLogout()}>
+                    {t("nav.logout")}
+                  </Button>
+                </li>
+              </>
+            ) : (
+              status === "anonymous" && (
+                <li>
+                  <Link className="hover:text-fg" to="/entrar">
+                    {t("nav.login")}
+                  </Link>
+                </li>
+              )
+            )}
           </ul>
 
           <div className="ml-auto flex items-center gap-2">

@@ -1,9 +1,9 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { healthResponseSchema } from "@namazu/shared";
-import { createApp } from "./app.js";
+import { createTestApp, TEST_CLIENT_ORIGIN } from "./testing/test-app.js";
 
-const app = createApp({ clientOrigin: "http://localhost:5173" });
+const { app } = createTestApp();
 
 describe("API base", () => {
   it("responde al health check con un contrato válido", async () => {
@@ -27,7 +27,7 @@ describe("API base", () => {
 
   it("restringe CORS al origen del cliente y nunca refleja un origen ajeno", async () => {
     const res = await request(app).get("/api/health").set("Origin", "https://malicioso.example");
-    expect(res.headers["access-control-allow-origin"]).toBe("http://localhost:5173");
+    expect(res.headers["access-control-allow-origin"]).toBe(TEST_CLIENT_ORIGIN);
     expect(res.headers["access-control-allow-origin"]).not.toBe("https://malicioso.example");
   });
 });

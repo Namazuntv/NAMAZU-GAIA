@@ -1,17 +1,31 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./i18n";
 import "./styles/index.css";
 import { App } from "./App";
+import { ApiError } from "./lib/api";
 import { ThemeProvider } from "./theme/ThemeProvider";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("No se encontró el elemento #root");
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      // No reintentar errores de cliente (4xx): solo fallos de red o del servidor.
+      retry: (count, err) => !(err instanceof ApiError && err.status < 500) && count < 2,
+    },
+  },
+});
+
 createRoot(root).render(
   <StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </QueryClientProvider>
   </StrictMode>,
 );

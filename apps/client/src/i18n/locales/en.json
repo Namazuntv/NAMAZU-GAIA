@@ -9,6 +9,8 @@
     "history": "History",
     "library": "Library",
     "login": "Sign in",
+    "logout": "Sign out",
+    "profile": "My profile",
     "language": "Language",
     "theme": "Theme",
     "themeLight": "Light",
@@ -25,7 +27,91 @@
   },
   "status": {
     "loading": "Loading…",
+    "waking": "The server is waking up; the first response can take up to a minute.",
     "error": "Something went wrong. Please try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "saved": "Changes saved."
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Please check the form data.",
+    "BAD_REQUEST": "The request could not be completed.",
+    "UNAUTHORIZED": "Incorrect email or password, or your session expired.",
+    "FORBIDDEN": "You do not have permission for this action.",
+    "NOT_FOUND": "We could not find what you were looking for.",
+    "CONFLICT": "An account with that email already exists.",
+    "RATE_LIMITED": "Too many attempts. Please wait a few minutes.",
+    "INTERNAL": "Server error. Please try again later.",
+    "NETWORK": "Could not reach the server.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "nameRequired": "Enter your name.",
+    "nameTooLong": "The name is too long (80 characters maximum).",
+    "emailInvalid": "Enter a valid email.",
+    "passwordShort": "The password must be at least 8 characters.",
+    "passwordLong": "The password is too long.",
+    "passwordMismatch": "The passwords do not match.",
+    "countryInvalid": "Use a two-letter code, for example MX or ES."
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "register": "Create account"
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "login": "Sign in",
+      "hint": "At least 8 characters."
+    },
+    "forgot": {
+      "title": "Reset password",
+      "description": "Enter your email and we will send you a link to create a new password.",
+      "submit": "Send link",
+      "sent": "If the account exists, we sent you a link. Check your inbox."
+    },
+    "reset": {
+      "title": "New password",
+      "submit": "Save password",
+      "invalidLink": "This link is not valid. Request a new one.",
+      "done": "Your password was updated. You can sign in now.",
+      "goLogin": "Go to sign in",
+      "confirm": "Repeat the password"
+    },
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password"
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "account": "Account details",
+    "preferences": "Preferences",
+    "country": "Country of residence",
+    "countryHint": "Used to choose emission factors for your country. Two-letter ISO code, for example MX.",
+    "save": "Save changes",
+    "saved": "Profile updated.",
+    "data": {
+      "title": "Your data",
+      "description": "Download a copy of your account and your calculations in JSON format.",
+      "export": "Download my data"
+    },
+    "delete": {
+      "title": "Delete account",
+      "description": "Your account and all your calculations will be deleted. This cannot be undone.",
+      "password": "Confirm with your password",
+      "submit": "Delete my account",
+      "done": "Your account was deleted."
+    }
+  },
+  "privacy": {
+    "retention": "We only keep the data needed for your account and calculations."
   }
 }
