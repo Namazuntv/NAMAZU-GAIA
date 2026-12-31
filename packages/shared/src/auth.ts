@@ -4,6 +4,8 @@ import { themeSchema, userRoleSchema } from "./roles.js";
 
 export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 128;
+/** bcrypt solo usa los primeros 72 bytes UTF-8: una contraseña más larga se truncaría en silencio. */
+export const PASSWORD_MAX_BYTES = 72;
 
 export const emailSchema = z
   .string()
@@ -15,7 +17,11 @@ export const emailSchema = z
 export const passwordSchema = z
   .string()
   .min(PASSWORD_MIN_LENGTH, `La contraseña debe tener al menos ${PASSWORD_MIN_LENGTH} caracteres`)
-  .max(PASSWORD_MAX_LENGTH, "La contraseña es demasiado larga");
+  .max(PASSWORD_MAX_LENGTH, "La contraseña es demasiado larga")
+  .refine(
+    (value) => new TextEncoder().encode(value).length <= PASSWORD_MAX_BYTES,
+    `La contraseña ocupa más de ${PASSWORD_MAX_BYTES} bytes (las letras acentuadas y los emojis ocupan más)`,
+  );
 
 export const nameSchema = z
   .string()

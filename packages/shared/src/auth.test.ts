@@ -18,6 +18,16 @@ describe("esquemas de autenticación", () => {
     expect(registerSchema.safeParse({ ...base, password: "suficiente" }).success).toBe(true);
   });
 
+  it("limita la contraseña a 72 bytes UTF-8, que es lo que bcrypt usa", () => {
+    const base = { name: "Ana", email: "ana@example.com" };
+    // 72 caracteres ASCII = 72 bytes: se acepta. 73 = se rechaza.
+    expect(registerSchema.safeParse({ ...base, password: "a".repeat(72) }).success).toBe(true);
+    expect(registerSchema.safeParse({ ...base, password: "a".repeat(73) }).success).toBe(false);
+    // "ñ" ocupa 2 bytes: 36 letras son 72 bytes (válido) y 37 son 74 (no válido) aunque sean menos de 128 caracteres.
+    expect(registerSchema.safeParse({ ...base, password: "ñ".repeat(36) }).success).toBe(true);
+    expect(registerSchema.safeParse({ ...base, password: "ñ".repeat(37) }).success).toBe(false);
+  });
+
   it("exige un token de recuperación con longitud mínima", () => {
     expect(resetPasswordSchema.safeParse({ token: "corto", password: "suficiente" }).success).toBe(
       false,

@@ -19,6 +19,13 @@
     "dev:client": "pnpm --filter @namazu/client dev",
     "prepare": "husky"
   },
+  "pnpm": {
+    "overrides": {
+      "@sentry/bundler-plugins>glob": "^15.0.14",
+      "mongodb-memory-server-core>mongodb": "7.10.1",
+      "jsdom>parse5": "^8.1.1"
+    }
+  },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
       "eslint --fix",
