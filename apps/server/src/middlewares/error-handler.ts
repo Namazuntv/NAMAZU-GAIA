@@ -1,6 +1,7 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import { ZodError } from "zod";
 import { AppError } from "../core/errors.js";
+import { captureError } from "../core/monitoring.js";
 import { logger } from "../core/logger.js";
 
 /** Respuesta uniforme: { error: { code, message, details? } }. Nunca expone stack en producción. */
@@ -28,5 +29,6 @@ export const errorHandler: ErrorRequestHandler = (err: unknown, _req, res, _next
   }
 
   logger.error({ err }, "Error no controlado");
+  captureError(err);
   res.status(500).json({ error: { code: "INTERNAL", message: "Error interno del servidor" } });
 };

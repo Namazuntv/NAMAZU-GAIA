@@ -3,6 +3,7 @@ import { loadEnv } from "./config/env.js";
 import { createContainer } from "./container.js";
 import { connectDatabase } from "./db.js";
 import { logger } from "./core/logger.js";
+import { initMonitoring } from "./core/monitoring.js";
 import { LogMailer, ResendMailer, type Mailer } from "./core/mailer.js";
 import { mongoCarbonEntryRepository } from "./modules/carbon/entry.repository.js";
 import { mongoFactorRepository } from "./modules/carbon/factor.repository.js";
@@ -14,6 +15,7 @@ import { mongoUserRepository } from "./modules/users/user.repository.js";
 
 async function main(): Promise<void> {
   const env = loadEnv();
+  initMonitoring({ dsn: env.SENTRY_DSN, environment: env.NODE_ENV });
   await connectDatabase(env.MONGODB_URI);
 
   // Los factores de emisión se cargan desde el JSON versionado en cada arranque (idempotente).
@@ -44,7 +46,11 @@ async function main(): Promise<void> {
     seed,
   );
 
-  const app = createApp({ clientOrigin: env.CLIENT_ORIGIN, container });
+  const app = createApp({
+    clientOrigin: env.CLIENT_ORIGIN,
+    container,
+    trustProxy: env.TRUST_PROXY,
+  });
   app.listen(env.PORT, () => {
     logger.info({ port: env.PORT }, "API escuchando");
   });

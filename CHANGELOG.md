@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Añadido
 
+- Fase 5 (preparación de beta): configuración de despliegue (`render.yaml` para la API, `vercel.json` para la web), `TRUST_PROXY` para que el límite de intentos vea la IP real detrás de Render, registro de errores con Sentry opcional (solo con DSN y con limpieza de cabeceras, cookies, cuerpos y tokens en URL), páginas de privacidad y términos en borrador (es/en) y guía de despliegue y pruebas con personas en `docs/beta.md`.
 - Fase 4: biblioteca natural con fichas de especies, ecosistemas y áreas naturales (modelo único con campo `kind`; desviación documentada en `docs/biblioteca.md`). Importador de especies desde GBIF que crea borradores (CC BY 4.0), revisión y publicación por una persona, y listado público con búsqueda, filtro de país y paginación. WDPA queda bloqueado hasta disponer de token.
 - Fase 3: calculadora de huella mensual (transporte, energía, alimentación y residuos) con resultado en vivo, país para los factores (por defecto el del perfil, o promedio global), aviso cuando se usa el promedio global y fuentes con su licencia; cálculos guardados con recálculo en el servidor; historial con gráfica de totales mensuales y tabla equivalente; factores generados desde DESNZ 2026 y Ember 2025 (alimentación desde Poore y Nemecek vía OWID, licencia pendiente de verificar).
 - Fase 0: definición del MVP, wireframes, fuentes de factores de emisión y ADR 0001-0007.

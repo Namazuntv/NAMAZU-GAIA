@@ -5,7 +5,14 @@ import "./i18n";
 import "./styles/index.css";
 import { App } from "./App";
 import { ApiError } from "./lib/api";
+import { initMonitoring } from "./lib/monitoring";
 import { ThemeProvider } from "./theme/ThemeProvider";
+
+// Registro de errores opcional: solo se activa si la variable VITE_SENTRY_DSN está definida.
+initMonitoring(
+  (import.meta.env as { VITE_SENTRY_DSN?: string }).VITE_SENTRY_DSN,
+  import.meta.env.MODE,
+);
 
 const root = document.getElementById("root");
 if (!root) throw new Error("No se encontró el elemento #root");

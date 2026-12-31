@@ -1,0 +1,39 @@
+# Blueprint de Render para la API. Las variables con `sync: false` se completan en el panel de Render.
+# Plan gratuito: el servicio se duerme sin uso; la primera respuesta puede tardar un minuto (la UI lo indica).
+services:
+  - type: web
+    name: namazu-gaia-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: >-
+      pnpm install --frozen-lockfile --prod=false &&
+      pnpm --filter @namazu/shared build &&
+      pnpm --filter @namazu/server build
+    startCommand: pnpm --filter @namazu/server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Evita que husky intente instalar hooks de Git en el entorno de build.
+      - key: HUSKY
+        value: "0"
+      - key: NODE_ENV
+        value: production
+      # Render actúa como proxy: sin esto, el límite de intentos vería solo la IP del proxy.
+      - key: TRUST_PROXY
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: RATE_LIMIT_MAX
+        value: "10"
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false

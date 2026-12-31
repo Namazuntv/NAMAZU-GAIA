@@ -206,6 +206,74 @@
     "source": "Source",
     "reviewedOn": "Reviewed on {{date}}"
   },
+  "legal": {
+    "navLabel": "Legal",
+    "privacyLink": "Privacy",
+    "termsLink": "Terms",
+    "draftNotice": "Draft for legal review. This text is not legal advice: a person with data protection expertise must review it before the beta.",
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": {
+        "data": {
+          "title": "Data we process",
+          "body": "Name, email address and password, which is stored only as an irreversible hash. Optionally, your country of residence and your language and theme preferences. The footprint calculations you choose to save, with their amounts and the sources of the factors used."
+        },
+        "purposes": {
+          "title": "What we use it for",
+          "body": "To create and maintain your account, keep your history, send password recovery emails and protect the service against abuse. We do not sell your data or use it for advertising."
+        },
+        "providers": {
+          "title": "Providers",
+          "body": "MongoDB Atlas (database), Render (API server), Vercel (web application) and Resend (email delivery). If error monitoring (Sentry) is enabled, only technical details of failures are sent, without passwords, cookies or session headers."
+        },
+        "retention": {
+          "title": "How long we keep it",
+          "body": "As long as you have an account. When you delete it, your data and calculations are removed. Sessions and recovery links expire automatically."
+        },
+        "rights": {
+          "title": "Your rights",
+          "body": "From your profile you can download a copy of your data in JSON and delete your account. For any other request, use the contact that will be published before the beta."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "We use a single httpOnly cookie, required to keep your session. We do not use advertising or tracking cookies."
+        },
+        "pending": {
+          "title": "Pending before publication",
+          "body": "Data controller, contact details, legal basis according to each user's country (for example GDPR if there are users in the European Union) and international data transfers."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "sections": {
+        "use": {
+          "title": "Use of the service",
+          "body": "NAMAZU-GAIA is an educational tool to estimate your carbon footprint and explore nature. Do not use it to access other people's accounts or to overload the service."
+        },
+        "estimates": {
+          "title": "About the estimates",
+          "body": "We use emission factors from public sources, with their year and license visible. They are indicative: they are not a certification or an exact measurement. If a country has no data of its own, we use a global average and tell you."
+        },
+        "content": {
+          "title": "Library content",
+          "body": "Each entry cites its original source and license. Check the license before reusing the content. Entries are published only after review."
+        },
+        "accounts": {
+          "title": "Your account",
+          "body": "You are responsible for your password. You can delete your account at any time from your profile."
+        },
+        "liability": {
+          "title": "Warranties and liability",
+          "body": "The service is provided as is, without warranty of availability or accuracy. Liability limits are pending legal review."
+        },
+        "changes": {
+          "title": "Changes",
+          "body": "We may update these terms. If they change materially, we will say so on this page."
+        }
+      }
+    }
+  },
   "privacy": {
     "retention": "We only keep the data needed for your account and calculations."
   }

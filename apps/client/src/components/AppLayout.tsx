@@ -111,6 +111,20 @@ export function AppLayout() {
       <main id="contenido" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <Outlet />
       </main>
+
+      <footer className="border-t border-line bg-surface">
+        <nav
+          aria-label={t("legal.navLabel")}
+          className="mx-auto flex max-w-6xl flex-wrap gap-4 px-4 py-4 text-sm text-fg-muted"
+        >
+          <Link className="hover:text-fg" to="/privacidad">
+            {t("legal.privacyLink")}
+          </Link>
+          <Link className="hover:text-fg" to="/terminos">
+            {t("legal.termsLink")}
+          </Link>
+        </nav>
+      </footer>
     </div>
   );
 }

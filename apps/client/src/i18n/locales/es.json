@@ -206,6 +206,74 @@
     "source": "Fuente",
     "reviewedOn": "Revisada el {{date}}"
   },
+  "legal": {
+    "navLabel": "Legal",
+    "privacyLink": "Privacidad",
+    "termsLink": "Términos",
+    "draftNotice": "Borrador para revisión legal. Este texto no es asesoría jurídica: una persona con conocimientos de protección de datos debe revisarlo antes de la beta.",
+    "privacy": {
+      "title": "Política de privacidad",
+      "sections": {
+        "data": {
+          "title": "Datos que tratamos",
+          "body": "Nombre, correo electrónico y contraseña, que se guarda solo como hash irreversible. Opcionalmente, tu país de residencia y tus preferencias de idioma y tema. Los cálculos de huella que decides guardar, con sus cantidades y las fuentes de los factores usados."
+        },
+        "purposes": {
+          "title": "Para qué los usamos",
+          "body": "Para crear y mantener tu cuenta, guardar tu historial, enviarte correos de recuperación de contraseña y proteger el servicio frente a abusos. No vendemos tus datos ni los usamos para publicidad."
+        },
+        "providers": {
+          "title": "Proveedores",
+          "body": "MongoDB Atlas (base de datos), Render (servidor de la API), Vercel (aplicación web) y Resend (envío de correos). Si está activado el registro de errores (Sentry), solo se envían detalles técnicos de los fallos, sin contraseñas, cookies ni cabeceras de sesión."
+        },
+        "retention": {
+          "title": "Cuánto tiempo los conservamos",
+          "body": "Mientras tengas cuenta. Al borrarla se eliminan tus datos y tus cálculos. Las sesiones y los enlaces de recuperación caducan solos."
+        },
+        "rights": {
+          "title": "Tus derechos",
+          "body": "Desde tu perfil puedes descargar una copia de tus datos en JSON y borrar tu cuenta. Para cualquier otra solicitud, usa el contacto que se publicará antes de la beta."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "Usamos una única cookie httpOnly, necesaria para mantener tu sesión. No usamos cookies de publicidad ni de seguimiento."
+        },
+        "pending": {
+          "title": "Pendiente antes de publicar",
+          "body": "Responsable del tratamiento, datos de contacto, base legal según el país de cada usuario (por ejemplo, RGPD si hay usuarios en la Unión Europea) y transferencias internacionales de datos."
+        }
+      }
+    },
+    "terms": {
+      "title": "Términos de uso",
+      "sections": {
+        "use": {
+          "title": "Uso del servicio",
+          "body": "NAMAZU-GAIA es una herramienta educativa para estimar tu huella de carbono y explorar la naturaleza. No la uses para acceder a cuentas ajenas ni para sobrecargar el servicio."
+        },
+        "estimates": {
+          "title": "Sobre las estimaciones",
+          "body": "Usamos factores de emisión de fuentes públicas, con su año y su licencia visibles. Son orientativos: no son una certificación ni una medición exacta. Si un país no tiene dato propio, usamos un promedio global y te lo indicamos."
+        },
+        "content": {
+          "title": "Contenido de la biblioteca",
+          "body": "Cada ficha cita su fuente original y su licencia. Revisa la licencia antes de reutilizar el contenido. Las fichas se publican solo después de su revisión."
+        },
+        "accounts": {
+          "title": "Tu cuenta",
+          "body": "Eres responsable de tu contraseña. Puedes borrar tu cuenta en cualquier momento desde tu perfil."
+        },
+        "liability": {
+          "title": "Garantías y responsabilidad",
+          "body": "El servicio se ofrece tal cual, sin garantía de disponibilidad ni de exactitud. Los límites de responsabilidad están pendientes de revisión legal."
+        },
+        "changes": {
+          "title": "Cambios",
+          "body": "Podemos actualizar estos términos. Si cambian de forma relevante, lo indicaremos en esta página."
+        }
+      }
+    }
+  },
   "privacy": {
     "retention": "Guardamos solo los datos necesarios para la cuenta y los cálculos."
   }

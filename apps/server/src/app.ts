@@ -13,13 +13,16 @@ import { createLibraryRouter } from "./modules/library/library.routes.js";
 export interface AppOptions {
   clientOrigin: string;
   container: Container;
+  /** Número de proxies de confianza delante de la API (0 = ninguno). */
+  trustProxy?: number;
 }
 
 /** Crea la app de Express sin arrancar el servidor. Así se prueba con Supertest. */
-export function createApp({ clientOrigin, container }: AppOptions) {
+export function createApp({ clientOrigin, container, trustProxy = 0 }: AppOptions) {
   const app = express();
 
   app.disable("x-powered-by");
+  if (trustProxy > 0) app.set("trust proxy", trustProxy);
   app.use(helmet());
   app.use(cors({ origin: clientOrigin, credentials: true }));
   app.use(express.json({ limit: "100kb" }));
