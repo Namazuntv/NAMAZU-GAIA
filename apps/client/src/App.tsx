@@ -7,6 +7,8 @@ import { restoreSession } from "./lib/session";
 import { CalculatorPage } from "./pages/CalculatorPage";
 import { ChallengesPage } from "./pages/ChallengesPage";
 import { MapPage } from "./pages/MapPage";
+import { AdminPage } from "./pages/AdminPage";
+import { RequireAdmin } from "./components/RequireAdmin";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { LegalPage } from "./pages/LegalPage";
@@ -41,6 +43,14 @@ export function App() {
           <Route path="biblioteca" element={<LibraryPage />} />
           <Route path="retos" element={<ChallengesPage />} />
           <Route path="mapa" element={<MapPage />} />
+          <Route
+            path="admin"
+            element={
+              <RequireAdmin>
+                <AdminPage />
+              </RequireAdmin>
+            }
+          />
           <Route path="privacidad" element={<LegalPage page="privacy" />} />
           <Route path="terminos" element={<LegalPage page="terms" />} />
           <Route

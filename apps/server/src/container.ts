@@ -16,6 +16,8 @@ import { LibraryService } from "./modules/library/library.service.js";
 import type { LibraryRepository } from "./modules/library/library.repository.js";
 import { ChallengeService } from "./modules/challenges/challenge.service.js";
 import type { ChallengeRepository } from "./modules/challenges/challenge.repository.js";
+import { PlaceService } from "./modules/places/place.service.js";
+import type { PlaceRepository } from "./modules/places/place.repository.js";
 import {
   AirQualityService,
   unconfiguredAirQualitySource,
@@ -40,6 +42,7 @@ export interface Repositories {
   carbonEntries: CarbonEntryRepository;
   library: LibraryRepository;
   challenges: ChallengeRepository;
+  places: PlaceRepository;
 }
 
 export interface Container {
@@ -49,6 +52,8 @@ export interface Container {
   library: LibraryService;
   challenges: ChallengeService;
   airQuality: AirQualityService;
+  places: PlaceService;
+  users: UserRepository;
   tokens: TokenService;
   authLimiter: RequestHandler;
   cookieSecure: boolean;
@@ -85,6 +90,8 @@ export function createContainer(
 
   const airQuality = new AirQualityService(config.airQualitySource ?? unconfiguredAirQualitySource);
 
+  const places = new PlaceService(repos.places);
+
   const profile = new ProfileService({
     users: repos.users,
     sessions: repos.sessions,
@@ -109,6 +116,8 @@ export function createContainer(
     library,
     challenges,
     airQuality,
+    places,
+    users: repos.users,
     tokens,
     authLimiter,
     cookieSecure: config.cookieSecure,

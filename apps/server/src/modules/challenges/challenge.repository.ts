@@ -1,5 +1,6 @@
 import { Schema, Types, model } from "mongoose";
-import type { CarbonCategory } from "@namazu/shared";
+import type { CarbonCategory, ChallengeAdminInput } from "@namazu/shared";
+import { conflict } from "../../core/errors.js";
 
 export interface ChallengeRecord {
   id: string;
@@ -11,16 +12,29 @@ export interface ChallengeRecord {
   points: number;
 }
 
+/** Reto con su estado, para el panel de administración. */
+export interface ChallengeAdminRecord extends ChallengeRecord {
+  active: boolean;
+}
+
 export interface CheckInRecord {
   challengeId: string;
   date: string;
 }
+
+/** Datos editables de un reto. La clave no cambia tras crearlo. */
+export type ChallengeEditable = Omit<ChallengeAdminInput, "key">;
 
 export interface ChallengeRepository {
   /** Crea o actualiza un reto del catálogo por su clave estable. */
   upsertChallenge(definition: Omit<ChallengeRecord, "id">): Promise<void>;
   listActive(): Promise<ChallengeRecord[]>;
   findActive(id: string): Promise<ChallengeRecord | null>;
+  /** Todos los retos, también los inactivos. */
+  listAll(): Promise<ChallengeAdminRecord[]>;
+  /** Crea un reto nuevo. Lanza conflicto si la clave ya existe. */
+  create(input: ChallengeAdminInput): Promise<ChallengeAdminRecord>;
+  update(id: string, input: ChallengeEditable): Promise<ChallengeAdminRecord | null>;
   listCheckIns(userId: string): Promise<CheckInRecord[]>;
   /** false si ese día ya estaba registrado para ese reto. */
   addCheckIn(userId: string, challengeId: string, date: string): Promise<boolean>;
@@ -85,6 +99,14 @@ function toChallenge(doc: ChallengeDoc): ChallengeRecord {
   };
 }
 
+function toAdminChallenge(doc: ChallengeDoc): ChallengeAdminRecord {
+  return { ...toChallenge(doc), active: doc.active };
+}
+
+function validId(id: string): boolean {
+  return Types.ObjectId.isValid(id) && String(new Types.ObjectId(id)) === id;
+}
+
 export const mongoChallengeRepository: ChallengeRepository = {
   async upsertChallenge(definition) {
     await ChallengeModel.updateOne(
@@ -106,6 +128,35 @@ export const mongoChallengeRepository: ChallengeRepository = {
     if (!Types.ObjectId.isValid(id)) return null;
     const doc = await ChallengeModel.findOne({ _id: id, active: true }).lean<ChallengeDoc>().exec();
     return doc ? toChallenge(doc) : null;
+  },
+
+  async listAll() {
+    const docs = await ChallengeModel.find().sort({ key: 1 }).lean<ChallengeDoc[]>().exec();
+    return docs.map(toAdminChallenge);
+  },
+
+  async create(input) {
+    try {
+      const doc = await ChallengeModel.create({ ...input });
+      return toAdminChallenge(doc.toObject());
+    } catch (err: unknown) {
+      if (typeof err === "object" && err !== null && (err as { code?: number }).code === 11000) {
+        throw conflict("Ya existe un reto con esa clave");
+      }
+      throw err;
+    }
+  },
+
+  async update(id, input) {
+    if (!validId(id)) return null;
+    const doc = await ChallengeModel.findByIdAndUpdate(
+      id,
+      { $set: input },
+      { returnDocument: "after" },
+    )
+      .lean<ChallengeDoc>()
+      .exec();
+    return doc ? toAdminChallenge(doc) : null;
   },
 
   async listCheckIns(userId) {

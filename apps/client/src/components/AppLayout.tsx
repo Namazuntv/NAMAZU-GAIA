@@ -11,6 +11,7 @@ export function AppLayout() {
   const { theme, setTheme } = useTheme();
   const navigate = useNavigate();
   const status = useAuthStore((s) => s.status);
+  const user = useAuthStore((s) => s.user);
   const currentLocale = (i18n.resolvedLanguage ?? "es") as Locale;
 
   async function onLogout() {
@@ -68,6 +69,13 @@ export function AppLayout() {
                     {t("nav.history")}
                   </Link>
                 </li>
+                {user?.role === "admin" && (
+                  <li>
+                    <Link className="hover:text-fg" to="/admin">
+                      {t("nav.admin")}
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Link className="hover:text-fg" to="/perfil">
                     {t("nav.profile")}

@@ -13,7 +13,8 @@
     "test:coverage": "vitest run --coverage",
     "factors:build": "tsx scripts/build-factors.ts",
     "library:import": "tsx --env-file-if-exists=../../.env scripts/import-gbif.ts",
-    "library:review": "tsx --env-file-if-exists=../../.env scripts/library-review.ts"
+    "library:review": "tsx --env-file-if-exists=../../.env scripts/library-review.ts",
+    "admin:promote": "tsx --env-file-if-exists=../../.env scripts/promote-admin.ts"
   },
   "dependencies": {
     "@namazu/shared": "workspace:*",

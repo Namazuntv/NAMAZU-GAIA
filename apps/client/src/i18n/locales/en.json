@@ -10,6 +10,7 @@
     "library": "Library",
     "challenges": "Challenges",
     "map": "Map",
+    "admin": "Administration",
     "login": "Sign in",
     "logout": "Sign out",
     "profile": "My profile",
@@ -202,11 +203,85 @@
   "map": {
     "title": "Map",
     "intro": "Natural areas with a published location. The map is a visual aid: the list below has the same information.",
-    "pending": "Recycling points and air quality are pending a verified data source. They are not shown yet.",
+    "pending": "Air quality is still pending a verified source. Recycling points are added by a team member, and each one cites its source.",
     "noTiles": "The map background is not configured (VITE_TILE_URL). For now only the markers are shown.",
     "empty": "There are no published natural areas with a location yet.",
     "mapLabel": "Map of published natural areas",
-    "listTitle": "Areas on the map"
+    "listTitle": "Areas on the map",
+    "places": "Published places",
+    "placeSource": "Source: {{name}}"
+  },
+  "admin": {
+    "title": "Administration panel",
+    "intro": "Manage challenges, map places and natural area entries. Only accounts with the administrator role see this page.",
+    "tabsLabel": "Panel sections",
+    "tabs": {
+      "challenges": "Challenges",
+      "places": "Places",
+      "areas": "Natural area entries"
+    },
+    "new": {
+      "challenges": "New challenge",
+      "places": "New place",
+      "areas": "New entry"
+    },
+    "forbidden": "This page is for administrators only.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "publish": "Publish",
+    "editLabel": "Edit {{name}}",
+    "deleteLabel": "Delete {{name}}",
+    "publishLabel": "Publish {{name}}",
+    "actions": "Actions",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "published": "Published",
+    "draft": "Draft",
+    "confirmDelete": "Are you sure you want to delete it? This cannot be undone.",
+    "sourceName": "Source: name",
+    "sourceUrl": "Source: link",
+    "sourceLicense": "Source: license",
+    "challenges": {
+      "formLabel": "Challenge form",
+      "key": "Key",
+      "keyHint": "Lowercase letters, numbers and hyphens. It cannot be changed later.",
+      "category": "Category",
+      "titleEs": "Title (Spanish)",
+      "titleEn": "Title (English)",
+      "descEs": "Description (Spanish)",
+      "descEn": "Description (English)",
+      "targetDays": "Target days",
+      "points": "Points",
+      "active": "Visible to people"
+    },
+    "places": {
+      "formLabel": "Place form",
+      "name": "Name",
+      "category": "Type",
+      "categories": {
+        "recycling": "Recycling point"
+      },
+      "address": "Address",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "published": "Published on the map"
+    },
+    "areas": {
+      "formLabel": "Natural area entry form",
+      "nameEs": "Name (Spanish)",
+      "nameEn": "Name (English)",
+      "descEs": "Description (Spanish)",
+      "descEn": "Description (English)",
+      "protection": "Protection category",
+      "country": "Country (two-letter code)",
+      "countryHint": "For example MX or ES.",
+      "areaKm2": "Area (km²)",
+      "optional": "Optional",
+      "locationHint": "Optional. Latitude and longitude of a representative point; without them it does not appear on the map."
+    }
   },
   "library": {
     "title": "Natural library",

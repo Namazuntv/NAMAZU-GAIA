@@ -6,3 +6,4 @@ export * from "./carbon.js";
 export * from "./library.js";
 export * from "./challenges.js";
 export * from "./air-quality.js";
+export * from "./places.js";

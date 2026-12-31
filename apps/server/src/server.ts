@@ -9,6 +9,7 @@ import { mongoCarbonEntryRepository } from "./modules/carbon/entry.repository.js
 import { mongoFactorRepository } from "./modules/carbon/factor.repository.js";
 import { mongoLibraryRepository } from "./modules/library/library.repository.js";
 import { mongoChallengeRepository } from "./modules/challenges/challenge.repository.js";
+import { mongoPlaceRepository } from "./modules/places/place.repository.js";
 import { seedChallenges } from "./modules/challenges/challenge.seed.js";
 import { loadSeed, toFactorRecords } from "./modules/carbon/seed.js";
 import { mongoPasswordResetRepository } from "./modules/auth/password-reset.repository.js";
@@ -46,6 +47,7 @@ async function main(): Promise<void> {
       carbonEntries: mongoCarbonEntryRepository,
       library: mongoLibraryRepository,
       challenges: mongoChallengeRepository,
+      places: mongoPlaceRepository,
     },
     mailer,
     seed,

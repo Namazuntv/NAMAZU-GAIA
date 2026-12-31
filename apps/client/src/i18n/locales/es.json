@@ -10,6 +10,7 @@
     "library": "Biblioteca",
     "challenges": "Retos",
     "map": "Mapa",
+    "admin": "Administración",
     "login": "Entrar",
     "logout": "Salir",
     "profile": "Mi perfil",
@@ -202,11 +203,85 @@
   "map": {
     "title": "Mapa",
     "intro": "Áreas naturales con ubicación publicada. El mapa es una ayuda visual: la lista debajo tiene la misma información.",
-    "pending": "Los puntos de reciclaje y la calidad del aire están pendientes de una fuente de datos verificada. Todavía no se muestran.",
+    "pending": "La calidad del aire sigue pendiente de una fuente verificada. Los puntos de reciclaje los carga una persona del equipo, y cada uno cita su fuente.",
     "noTiles": "El fondo del mapa no está configurado (VITE_TILE_URL). Por ahora solo se ven los marcadores.",
     "empty": "Aún no hay áreas naturales publicadas con ubicación.",
     "mapLabel": "Mapa de áreas naturales publicadas",
-    "listTitle": "Áreas en el mapa"
+    "listTitle": "Áreas en el mapa",
+    "places": "Lugares publicados",
+    "placeSource": "Fuente: {{name}}"
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "intro": "Gestiona retos, lugares del mapa y fichas de áreas naturales. Solo las cuentas con rol de administración ven esta página.",
+    "tabsLabel": "Secciones del panel",
+    "tabs": {
+      "challenges": "Retos",
+      "places": "Lugares",
+      "areas": "Fichas naturales"
+    },
+    "new": {
+      "challenges": "Nuevo reto",
+      "places": "Nuevo lugar",
+      "areas": "Nueva ficha"
+    },
+    "forbidden": "Esta página es solo para administración.",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Borrar",
+    "publish": "Publicar",
+    "editLabel": "Editar {{name}}",
+    "deleteLabel": "Borrar {{name}}",
+    "publishLabel": "Publicar {{name}}",
+    "actions": "Acciones",
+    "status": "Estado",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "published": "Publicado",
+    "draft": "Borrador",
+    "confirmDelete": "¿Seguro que quieres borrarlo? Esta acción no se puede deshacer.",
+    "sourceName": "Fuente: nombre",
+    "sourceUrl": "Fuente: enlace",
+    "sourceLicense": "Fuente: licencia",
+    "challenges": {
+      "formLabel": "Formulario de reto",
+      "key": "Clave",
+      "keyHint": "Minúsculas, números y guiones. No se puede cambiar después.",
+      "category": "Categoría",
+      "titleEs": "Título (español)",
+      "titleEn": "Título (inglés)",
+      "descEs": "Descripción (español)",
+      "descEn": "Descripción (inglés)",
+      "targetDays": "Días objetivo",
+      "points": "Puntos",
+      "active": "Visible para las personas"
+    },
+    "places": {
+      "formLabel": "Formulario de lugar",
+      "name": "Nombre",
+      "category": "Tipo",
+      "categories": {
+        "recycling": "Punto de reciclaje"
+      },
+      "address": "Dirección",
+      "lat": "Latitud",
+      "lng": "Longitud",
+      "published": "Publicado en el mapa"
+    },
+    "areas": {
+      "formLabel": "Formulario de ficha natural",
+      "nameEs": "Nombre (español)",
+      "nameEn": "Nombre (inglés)",
+      "descEs": "Descripción (español)",
+      "descEn": "Descripción (inglés)",
+      "protection": "Categoría de protección",
+      "country": "País (código de dos letras)",
+      "countryHint": "Por ejemplo MX o ES.",
+      "areaKm2": "Superficie (km²)",
+      "optional": "Opcional",
+      "locationHint": "Opcional. Latitud y longitud de un punto representativo; sin ellas no aparece en el mapa."
+    }
   },
   "library": {
     "title": "Biblioteca natural",

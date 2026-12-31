@@ -43,6 +43,15 @@ export interface LibraryRepository {
   findById(id: string): Promise<LibraryRecord | null>;
   listDrafts(): Promise<LibraryRecord[]>;
   publish(id: string, reviewedAt: string): Promise<LibraryRecord | null>;
+  /** Todas las fichas de un tipo, publicadas o no, para el panel de administración. */
+  listAllOfKind(kind: LibraryKind): Promise<LibraryRecord[]>;
+  /** Sustituye la fuente y los campos. Mantiene el tipo y el estado de publicación. */
+  updateFields(
+    id: string,
+    source: LibrarySource,
+    fields: Record<string, unknown>,
+  ): Promise<LibraryRecord | null>;
+  remove(id: string): Promise<boolean>;
 }
 
 interface LibraryDoc {
@@ -172,5 +181,31 @@ export const mongoLibraryRepository: LibraryRepository = {
       .lean<LibraryDoc>()
       .exec();
     return doc ? toRecord(doc) : null;
+  },
+
+  async listAllOfKind(kind) {
+    const docs = await LibraryModel.find({ kind })
+      .sort({ createdAt: -1 })
+      .lean<LibraryDoc[]>()
+      .exec();
+    return docs.map(toRecord);
+  },
+
+  async updateFields(id, source, fields) {
+    if (!validId(id)) return null;
+    const doc = await LibraryModel.findByIdAndUpdate(
+      id,
+      { $set: { source, fields } },
+      { returnDocument: "after" },
+    )
+      .lean<LibraryDoc>()
+      .exec();
+    return doc ? toRecord(doc) : null;
+  },
+
+  async remove(id) {
+    if (!validId(id)) return false;
+    const result = await LibraryModel.deleteOne({ _id: id }).exec();
+    return result.deletedCount === 1;
   },
 };

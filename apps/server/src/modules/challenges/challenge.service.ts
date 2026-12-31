@@ -1,4 +1,10 @@
-import type { ChallengeSummary, ChallengeWithProgress, CheckInResponse } from "@namazu/shared";
+import type {
+  ChallengeAdmin,
+  ChallengeAdminInput,
+  ChallengeSummary,
+  ChallengeWithProgress,
+  CheckInResponse,
+} from "@namazu/shared";
 import { notFound } from "../../core/errors.js";
 import type { UserDataSource } from "../profile/profile.service.js";
 import type {
@@ -92,6 +98,23 @@ export class ChallengeService {
       alreadyChecked: !added,
       pointsEarned: added && completed && !wasCompleted ? challenge.points : 0,
     };
+  }
+
+  /** Panel: todos los retos, también los inactivos. */
+  async adminList(): Promise<ChallengeAdmin[]> {
+    return this.deps.challenges.listAll();
+  }
+
+  async adminCreate(input: ChallengeAdminInput): Promise<ChallengeAdmin> {
+    return this.deps.challenges.create(input);
+  }
+
+  /** La clave es estable: se ignora si llega en una edición. */
+  async adminUpdate(id: string, input: ChallengeAdminInput): Promise<ChallengeAdmin> {
+    const { key: _key, ...editable } = input;
+    const updated = await this.deps.challenges.update(id, editable);
+    if (!updated) throw notFound("Reto no encontrado");
+    return updated;
   }
 
   /** Registro en el exportador y borrado de cuenta del perfil. */

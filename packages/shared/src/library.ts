@@ -73,10 +73,16 @@ const entryBase = {
   reviewedAt: z.iso.datetime().nullable(),
 };
 
+export const naturalAreaEntrySchema = z.object({
+  kind: z.literal("natural-area"),
+  ...entryBase,
+  ...naturalAreaFieldsSchema.shape,
+});
+
 export const libraryEntrySchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("species"), ...entryBase, ...speciesFieldsSchema.shape }),
   z.object({ kind: z.literal("ecosystem"), ...entryBase, ...ecosystemFieldsSchema.shape }),
-  z.object({ kind: z.literal("natural-area"), ...entryBase, ...naturalAreaFieldsSchema.shape }),
+  naturalAreaEntrySchema,
 ]);
 export type LibraryEntry = z.infer<typeof libraryEntrySchema>;
 
@@ -94,3 +100,22 @@ export const libraryListResponseSchema = z.object({
   hasMore: z.boolean(),
 });
 export type LibraryListResponse = z.infer<typeof libraryListResponseSchema>;
+
+export const libraryStatusSchema = z.enum(["borrador", "publicado"]);
+
+/** Ficha de área natural en el panel de administración: incluye si ya está publicada. */
+export const naturalAreaAdminSchema = naturalAreaEntrySchema.extend({
+  status: libraryStatusSchema,
+});
+export type NaturalAreaAdmin = z.infer<typeof naturalAreaAdminSchema>;
+
+/** Alta y edición de áreas naturales desde el panel. La fuente y los campos se validan igual que en la biblioteca. */
+export const naturalAreaAdminInputSchema = z.object({
+  source: librarySourceSchema,
+  fields: naturalAreaFieldsSchema,
+});
+export type NaturalAreaAdminInput = z.infer<typeof naturalAreaAdminInputSchema>;
+
+export const naturalAreaAdminListResponseSchema = z.object({
+  areas: z.array(naturalAreaAdminSchema),
+});

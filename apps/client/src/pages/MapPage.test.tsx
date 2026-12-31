@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { MemoryRouter } from "react-router";
 import L from "leaflet";
-import type { LibraryEntry } from "@namazu/shared";
+import type { LibraryEntry, Place } from "@namazu/shared";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { areaFixture } from "../features/library/fixtures";
 import i18n from "../i18n";
@@ -52,6 +52,28 @@ function json(body: unknown): Response {
   });
 }
 
+const placeFixture: Place = {
+  id: "p1",
+  name: "Punto limpio de prueba",
+  category: "recycling",
+  address: "Calle de prueba 1",
+  location: { lat: 40.42, lng: -3.7 },
+  source: {
+    name: "Ayuntamiento de prueba",
+    url: "https://example.org/puntos",
+    license: "CC BY 4.0",
+  },
+  published: true,
+};
+
+/** Responde las áreas a su petición y los lugares a /api/places, como en la API real. */
+function routedFetch(areas: unknown, places: Place[] = []) {
+  return vi.fn((input: RequestInfo | URL) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    return Promise.resolve(json(url.includes("/api/places") ? { places } : areas));
+  });
+}
+
 function renderPage() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -80,10 +102,7 @@ describe("MapPage", () => {
   });
 
   it("sin áreas con ubicación lo explica y avisa de que el fondo no está configurado", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(json({ entries: [areaFixture], hasMore: false }))),
-    );
+    vi.stubGlobal("fetch", routedFetch({ entries: [areaFixture], hasMore: false }));
     renderPage();
 
     expect(
@@ -94,10 +113,7 @@ describe("MapPage", () => {
   });
 
   it("marca en el mapa solo las áreas con ubicación y las lista en texto", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(json({ entries: [locatedArea, areaFixture], hasMore: false }))),
-    );
+    vi.stubGlobal("fetch", routedFetch({ entries: [locatedArea, areaFixture], hasMore: false }));
     renderPage();
 
     expect(await screen.findByRole("heading", { name: "Áreas en el mapa" })).toBeInTheDocument();
@@ -105,5 +121,16 @@ describe("MapPage", () => {
     expect(L.circleMarker).toHaveBeenCalledWith([19.43, -99.13], expect.any(Object));
     expect(screen.getByText("Reserva de prueba")).toBeInTheDocument();
     expect(screen.getByText("(19.43, -99.13)")).toBeInTheDocument();
+  });
+
+  it("muestra los lugares publicados en una capa propia y en la lista con su categoría", async () => {
+    vi.stubGlobal("fetch", routedFetch({ entries: [], hasMore: false }, [placeFixture]));
+    renderPage();
+
+    expect(await screen.findByRole("heading", { name: "Lugares publicados" })).toBeInTheDocument();
+    expect(L.circleMarker).toHaveBeenCalledTimes(1);
+    expect(L.circleMarker).toHaveBeenCalledWith([40.42, -3.7], expect.any(Object));
+    expect(screen.getByText("Punto limpio de prueba")).toBeInTheDocument();
+    expect(screen.getByText("Punto de reciclaje")).toBeInTheDocument();
   });
 });

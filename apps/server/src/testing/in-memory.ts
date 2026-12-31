@@ -22,6 +22,8 @@ import type {
   ChallengeRepository,
   CheckInRecord,
 } from "../modules/challenges/challenge.repository.js";
+import type { PlaceRepository } from "../modules/places/place.repository.js";
+import type { Place } from "@namazu/shared";
 import type {
   NewUser,
   UserPatch,
@@ -39,6 +41,7 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
   const libraries = new Map<string, LibraryRecord>();
   const challenges = new Map<string, { record: ChallengeRecord; active: boolean }>();
   const checkIns: Array<CheckInRecord & { userId: string }> = [];
+  const places = new Map<string, Place>();
 
   const factorKey = (r: FactorRecord) => `${r.id}|${r.country}|${r.sourceYear}`;
   for (const record of initial.factors ?? []) factors.set(factorKey(record), record);
@@ -218,6 +221,19 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
       libraries.set(id, published);
       return published;
     },
+    async listAllOfKind(kind) {
+      return [...libraries.values()].filter((r) => r.kind === kind);
+    },
+    async updateFields(id, source, fields) {
+      const record = libraries.get(id);
+      if (!record) return null;
+      const updated: LibraryRecord = { ...record, source, fields };
+      libraries.set(id, updated);
+      return updated;
+    },
+    async remove(id) {
+      return libraries.delete(id);
+    },
   };
 
   const challengeRepo: ChallengeRepository = {
@@ -232,6 +248,26 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
     async findActive(id) {
       const entry = challenges.get(id);
       return entry?.active ? entry.record : null;
+    },
+    async listAll() {
+      return [...challenges.values()].map(({ record, active }) => ({ ...record, active }));
+    },
+    async create(input) {
+      if ([...challenges.values()].some((c) => c.record.key === input.key)) {
+        throw conflict("Ya existe un reto con esa clave");
+      }
+      const { active, ...definition } = input;
+      const record: ChallengeRecord = { id: randomUUID(), ...definition };
+      challenges.set(record.id, { record, active });
+      return { ...record, active };
+    },
+    async update(id, input) {
+      const entry = challenges.get(id);
+      if (!entry) return null;
+      const { active, ...editable } = input;
+      const record: ChallengeRecord = { ...entry.record, ...editable };
+      challenges.set(id, { record, active });
+      return { ...record, active };
     },
     async listCheckIns(userId) {
       return checkIns
@@ -256,8 +292,35 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
     },
   };
 
+  const placeRepo: PlaceRepository = {
+    async listPublished(limit) {
+      return [...places.values()]
+        .filter((p) => p.published)
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .slice(0, limit);
+    },
+    async listAll() {
+      return [...places.values()].sort((a, b) => a.name.localeCompare(b.name));
+    },
+    async create(input) {
+      const place: Place = { id: randomUUID(), ...input };
+      places.set(place.id, place);
+      return place;
+    },
+    async update(id, input) {
+      if (!places.has(id)) return null;
+      const place: Place = { id, ...input };
+      places.set(id, place);
+      return place;
+    },
+    async remove(id) {
+      return places.delete(id);
+    },
+  };
+
   return {
     repos: {
+      places: placeRepo,
       users: userRepo,
       sessions: sessionRepo,
       resets: resetRepo,
@@ -266,7 +329,7 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
       library: libraryRepo,
       challenges: challengeRepo,
     },
-    stores: { users, sessions, resets, factors, entries, libraries, challenges, checkIns },
+    stores: { users, sessions, resets, factors, entries, libraries, challenges, checkIns, places },
   };
 }
 

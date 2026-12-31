@@ -46,3 +46,28 @@ export const checkInResponseSchema = z.object({
   pointsEarned: z.number().int().min(0),
 });
 export type CheckInResponse = z.infer<typeof checkInResponseSchema>;
+
+/** Alta y edición de retos desde el panel. La clave es estable y se usa para sembrar el catálogo. */
+export const challengeAdminInputSchema = z.object({
+  key: z
+    .string()
+    .min(3)
+    .max(60)
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Usa minúsculas, números y guiones"),
+  title: localized,
+  description: localized,
+  category: carbonCategorySchema,
+  targetDays: z.number().int().min(1).max(60),
+  points: z.number().int().min(1).max(100),
+  active: z.boolean(),
+});
+export type ChallengeAdminInput = z.infer<typeof challengeAdminInputSchema>;
+
+export const challengeAdminSchema = challengeAdminInputSchema.extend({
+  id: z.string().min(1),
+});
+export type ChallengeAdmin = z.infer<typeof challengeAdminSchema>;
+
+export const challengeAdminListResponseSchema = z.object({
+  challenges: z.array(challengeAdminSchema),
+});
