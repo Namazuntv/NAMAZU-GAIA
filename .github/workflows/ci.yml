@@ -21,7 +21,7 @@ jobs:
       # Las pruebas de Mongo usan mongodb-memory-server (descarga mongod en el runner).
       JWT_SECRET: ci-secret-with-more-than-thirty-two-chars
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v4
 
@@ -56,6 +56,6 @@ jobs:
     needs: quality
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -f infra/docker/server.Dockerfile -t namazu-server .
       - run: docker build -f infra/docker/client.Dockerfile -t namazu-client .
