@@ -11,7 +11,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "factors:build": "tsx scripts/build-factors.ts"
+    "factors:build": "tsx scripts/build-factors.ts",
+    "library:import": "tsx --env-file-if-exists=../../.env scripts/import-gbif.ts",
+    "library:review": "tsx --env-file-if-exists=../../.env scripts/library-review.ts"
   },
   "dependencies": {
     "@namazu/shared": "workspace:*",

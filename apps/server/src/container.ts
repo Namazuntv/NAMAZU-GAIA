@@ -12,6 +12,8 @@ import { CarbonService } from "./modules/carbon/carbon.service.js";
 import type { CarbonEntryRepository } from "./modules/carbon/entry.repository.js";
 import type { FactorRepository } from "./modules/carbon/factor.repository.js";
 import type { SeedData } from "./modules/carbon/seed.js";
+import { LibraryService } from "./modules/library/library.service.js";
+import type { LibraryRepository } from "./modules/library/library.repository.js";
 
 export interface ContainerConfig {
   clientOrigin: string;
@@ -27,12 +29,14 @@ export interface Repositories {
   resets: PasswordResetRepository;
   carbonFactors: FactorRepository;
   carbonEntries: CarbonEntryRepository;
+  library: LibraryRepository;
 }
 
 export interface Container {
   auth: AuthService;
   profile: ProfileService;
   carbon: CarbonService;
+  library: LibraryService;
   tokens: TokenService;
   authLimiter: RequestHandler;
   cookieSecure: boolean;
@@ -63,6 +67,8 @@ export function createContainer(
     seed,
   });
 
+  const library = new LibraryService(repos.library);
+
   const profile = new ProfileService({
     users: repos.users,
     sessions: repos.sessions,
@@ -80,5 +86,13 @@ export function createContainer(
     },
   });
 
-  return { auth, profile, carbon, tokens, authLimiter, cookieSecure: config.cookieSecure };
+  return {
+    auth,
+    profile,
+    carbon,
+    library,
+    tokens,
+    authLimiter,
+    cookieSecure: config.cookieSecure,
+  };
 }

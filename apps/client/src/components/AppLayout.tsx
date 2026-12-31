@@ -46,6 +46,11 @@ export function AppLayout() {
                 {t("nav.calculator")}
               </Link>
             </li>
+            <li>
+              <Link className="hover:text-fg" to="/biblioteca">
+                {t("nav.library")}
+              </Link>
+            </li>
             {status === "authenticated" ? (
               <>
                 <li>

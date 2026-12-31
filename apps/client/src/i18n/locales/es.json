@@ -176,6 +176,36 @@
       "deleted": "Cálculo borrado."
     }
   },
+  "library": {
+    "title": "Biblioteca natural",
+    "intro": "Especies, ecosistemas y áreas naturales. Cada ficha cita su fuente y su licencia, y solo se publica después de revisión por una persona.",
+    "filters": "Filtros de la biblioteca",
+    "kindGroup": "Tipo de ficha",
+    "kinds": {
+      "species": "Especies",
+      "ecosystem": "Ecosistemas",
+      "natural-area": "Áreas naturales"
+    },
+    "search": "Buscar",
+    "searchHint": "Busca por nombre científico, nombre común o nombre de la ficha.",
+    "country": "País",
+    "allCountries": "Todos los países",
+    "empty": "Aún no hay fichas publicadas en esta categoría. Las fichas se redactan y revisan antes de publicarse.",
+    "shown": "Mostrando {{count}} fichas",
+    "loadMore": "Cargar más",
+    "disclaimer": "Cada ficha cita su fuente original. Revisa la licencia antes de reutilizar el contenido.",
+    "commonNames": "Nombres comunes",
+    "group": "Grupo",
+    "iucn": "Categoría UICN",
+    "iucnPending": "pendiente de verificación",
+    "reported": "Reportado por la fuente (sin verificar)",
+    "region": "Región",
+    "threats": "Amenazas",
+    "protection": "Categoría de protección",
+    "area": "Superficie",
+    "source": "Fuente",
+    "reviewedOn": "Revisada el {{date}}"
+  },
   "privacy": {
     "retention": "Guardamos solo los datos necesarios para la cuenta y los cálculos."
   }

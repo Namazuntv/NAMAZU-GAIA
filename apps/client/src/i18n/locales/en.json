@@ -176,6 +176,36 @@
       "deleted": "Calculation deleted."
     }
   },
+  "library": {
+    "title": "Natural library",
+    "intro": "Species, ecosystems and natural areas. Each entry cites its source and license, and is only published after a person has reviewed it.",
+    "filters": "Library filters",
+    "kindGroup": "Entry type",
+    "kinds": {
+      "species": "Species",
+      "ecosystem": "Ecosystems",
+      "natural-area": "Natural areas"
+    },
+    "search": "Search",
+    "searchHint": "Search by scientific name, common name or entry name.",
+    "country": "Country",
+    "allCountries": "All countries",
+    "empty": "There are no published entries in this category yet. Entries are written and reviewed before publication.",
+    "shown": "Showing {{count}} entries",
+    "loadMore": "Load more",
+    "disclaimer": "Each entry cites its original source. Check the license before reusing the content.",
+    "commonNames": "Common names",
+    "group": "Group",
+    "iucn": "IUCN category",
+    "iucnPending": "pending verification",
+    "reported": "Reported by the source (unverified)",
+    "region": "Region",
+    "threats": "Threats",
+    "protection": "Protection category",
+    "area": "Area",
+    "source": "Source",
+    "reviewedOn": "Reviewed on {{date}}"
+  },
   "privacy": {
     "retention": "We only keep the data needed for your account and calculations."
   }

@@ -15,6 +15,8 @@ import type {
 } from "../modules/carbon/entry.repository.js";
 import type { FactorRepository } from "../modules/carbon/factor.repository.js";
 import type { FactorRecord } from "../modules/carbon/seed.js";
+import type { LibraryRecord, LibraryRepository } from "../modules/library/library.repository.js";
+import { matchesSearch } from "../modules/library/library.search.js";
 import type {
   NewUser,
   UserPatch,
@@ -29,6 +31,7 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
   const resets = new Map<string, PasswordResetRecord>();
   const factors = new Map<string, FactorRecord>();
   const entries = new Map<string, StoredCarbonEntry>();
+  const libraries = new Map<string, LibraryRecord>();
 
   const factorKey = (r: FactorRecord) => `${r.id}|${r.country}|${r.sourceYear}`;
   for (const record of initial.factors ?? []) factors.set(factorKey(record), record);
@@ -161,6 +164,55 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
     },
   };
 
+  const libraryRepo: LibraryRepository = {
+    async upsertDraft(draft) {
+      const existing =
+        draft.externalId === null
+          ? undefined
+          : [...libraries.values()].find((r) => r.externalId === draft.externalId);
+      if (existing) {
+        if (existing.status === "publicado") return { id: existing.id, action: "kept" };
+        libraries.set(existing.id, { ...existing, source: draft.source, fields: draft.fields });
+        return { id: existing.id, action: "updated" };
+      }
+      const record: LibraryRecord = {
+        id: randomUUID(),
+        kind: draft.kind,
+        status: "borrador",
+        externalId: draft.externalId,
+        source: draft.source,
+        reviewedAt: null,
+        fields: draft.fields,
+      };
+      libraries.set(record.id, record);
+      return { id: record.id, action: "created" };
+    },
+    async listPublished(filter) {
+      return [...libraries.values()]
+        .filter((r) => r.kind === filter.kind && r.status === "publicado")
+        .filter((r) => matchesSearch(r, filter.q, filter.country))
+        .sort((a, b) => (b.reviewedAt ?? "").localeCompare(a.reviewedAt ?? ""))
+        .slice(filter.offset, filter.offset + filter.limit);
+    },
+    async findPublished(kind, id) {
+      const record = libraries.get(id);
+      return record && record.kind === kind && record.status === "publicado" ? record : null;
+    },
+    async findById(id) {
+      return libraries.get(id) ?? null;
+    },
+    async listDrafts() {
+      return [...libraries.values()].filter((r) => r.status === "borrador");
+    },
+    async publish(id, reviewedAt) {
+      const record = libraries.get(id);
+      if (!record) return null;
+      const published: LibraryRecord = { ...record, status: "publicado", reviewedAt };
+      libraries.set(id, published);
+      return published;
+    },
+  };
+
   return {
     repos: {
       users: userRepo,
@@ -168,8 +220,9 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
       resets: resetRepo,
       carbonFactors: factorRepo,
       carbonEntries: entryRepo,
+      library: libraryRepo,
     },
-    stores: { users, sessions, resets, factors, entries },
+    stores: { users, sessions, resets, factors, entries, libraries },
   };
 }
 

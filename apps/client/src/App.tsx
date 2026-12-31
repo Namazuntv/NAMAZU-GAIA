@@ -7,6 +7,7 @@ import { restoreSession } from "./lib/session";
 import { CalculatorPage } from "./pages/CalculatorPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { HistoryPage } from "./pages/HistoryPage";
+import { LibraryPage } from "./pages/LibraryPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { ProfilePage } from "./pages/ProfilePage";
@@ -34,6 +35,7 @@ export function App() {
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
           <Route path="calculadora" element={<CalculatorPage />} />
+          <Route path="biblioteca" element={<LibraryPage />} />
           <Route
             path="historial"
             element={

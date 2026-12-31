@@ -6,6 +6,7 @@ import { logger } from "./core/logger.js";
 import { LogMailer, ResendMailer, type Mailer } from "./core/mailer.js";
 import { mongoCarbonEntryRepository } from "./modules/carbon/entry.repository.js";
 import { mongoFactorRepository } from "./modules/carbon/factor.repository.js";
+import { mongoLibraryRepository } from "./modules/library/library.repository.js";
 import { loadSeed, toFactorRecords } from "./modules/carbon/seed.js";
 import { mongoPasswordResetRepository } from "./modules/auth/password-reset.repository.js";
 import { mongoSessionRepository } from "./modules/auth/session.repository.js";
@@ -37,6 +38,7 @@ async function main(): Promise<void> {
       resets: mongoPasswordResetRepository,
       carbonFactors: mongoFactorRepository,
       carbonEntries: mongoCarbonEntryRepository,
+      library: mongoLibraryRepository,
     },
     mailer,
     seed,
