@@ -12,7 +12,7 @@ COPY packages/shared packages/shared
 COPY apps/client apps/client
 RUN pnpm --filter @namazu/shared build && pnpm --filter @namazu/client build
 
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 COPY infra/docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/client/dist /usr/share/nginx/html
 EXPOSE 80
