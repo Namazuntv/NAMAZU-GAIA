@@ -23,6 +23,7 @@ import type {
   CheckInRecord,
 } from "../modules/challenges/challenge.repository.js";
 import type { PlaceRepository } from "../modules/places/place.repository.js";
+import type { AdminEventRecord } from "../modules/admin/admin-event.repository.js";
 import type { Place } from "@namazu/shared";
 import type {
   NewUser,
@@ -42,6 +43,7 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
   const challenges = new Map<string, { record: ChallengeRecord; active: boolean }>();
   const checkIns: Array<CheckInRecord & { userId: string }> = [];
   const places = new Map<string, Place>();
+  const adminEvents: AdminEventRecord[] = [];
 
   const factorKey = (r: FactorRecord) => `${r.id}|${r.country}|${r.sourceYear}`;
   for (const record of initial.factors ?? []) factors.set(factorKey(record), record);
@@ -328,8 +330,24 @@ export function createInMemoryRepos(initial: { factors?: FactorRecord[] } = {}) 
       carbonEntries: entryRepo,
       library: libraryRepo,
       challenges: challengeRepo,
+      adminEvents: {
+        async append(event: AdminEventRecord) {
+          adminEvents.push(event);
+        },
+      },
     },
-    stores: { users, sessions, resets, factors, entries, libraries, challenges, checkIns, places },
+    stores: {
+      users,
+      sessions,
+      resets,
+      factors,
+      entries,
+      libraries,
+      challenges,
+      checkIns,
+      places,
+      adminEvents,
+    },
   };
 }
 

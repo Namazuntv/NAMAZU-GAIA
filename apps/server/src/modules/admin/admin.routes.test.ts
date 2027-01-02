@@ -244,3 +244,32 @@ describe("fichas de área natural en el panel", () => {
     expect(list.body.areas.some((a: { id: string }) => a.id === id)).toBe(false);
   });
 });
+
+describe("registro de acciones del panel", () => {
+  it("guarda quién hizo cada cambio, sobre qué objeto y cuándo, en orden", async () => {
+    const { app, adminAuth, stores } = await setup();
+    const adminId = [...stores.users.values()].find((u) => u.role === "admin")?.id;
+    const created = await request(app).post("/api/admin/places").set(adminAuth).send(placeInput);
+    const id = created.body.id as string;
+    await request(app)
+      .put(`/api/admin/places/${id}`)
+      .set(adminAuth)
+      .send({ ...placeInput, published: true });
+    await request(app).delete(`/api/admin/places/${id}`).set(adminAuth);
+
+    expect(stores.adminEvents.map((e) => [e.action, e.targetType, e.targetId, e.actorId])).toEqual([
+      ["place.create", "place", id, adminId],
+      ["place.update", "place", id, adminId],
+      ["place.delete", "place", id, adminId],
+    ]);
+    expect(stores.adminEvents.every((e) => e.at instanceof Date)).toBe(true);
+  });
+
+  it("no registra nada cuando la petición se rechaza o no cambia nada", async () => {
+    const { app, adminAuth, memberAuth, stores } = await setup();
+    await request(app).post("/api/admin/places").set(memberAuth).send(placeInput);
+    await request(app).put("/api/admin/places/no-existe").set(adminAuth).send(placeInput);
+    await request(app).post("/api/admin/places").set(adminAuth).send({ name: "" });
+    expect(stores.adminEvents).toHaveLength(0);
+  });
+});

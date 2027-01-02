@@ -7,7 +7,7 @@ export const TEST_CLIENT_ORIGIN = "http://localhost:5173";
 export const TEST_JWT_SECRET = "test-secret-with-more-than-thirty-two-characters";
 
 /** App completa con repositorios en memoria, factores reales del JSON y correo capturado. */
-export function createTestApp(options: { rateLimitMax?: number } = {}) {
+export function createTestApp(options: { rateLimitMax?: number; apiRateLimitMax?: number } = {}) {
   const seed = loadSeed();
   const { repos, stores } = createInMemoryRepos({ factors: toFactorRecords(seed) });
   const mailer = new CapturingMailer();
@@ -17,6 +17,7 @@ export function createTestApp(options: { rateLimitMax?: number } = {}) {
       jwtSecret: TEST_JWT_SECRET,
       cookieSecure: false,
       rateLimitMax: options.rateLimitMax ?? 1000,
+      apiRateLimitMax: options.apiRateLimitMax ?? 1000,
     },
     repos,
     mailer,

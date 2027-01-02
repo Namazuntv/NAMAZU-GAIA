@@ -18,6 +18,8 @@ import { ChallengeService } from "./modules/challenges/challenge.service.js";
 import type { ChallengeRepository } from "./modules/challenges/challenge.repository.js";
 import { PlaceService } from "./modules/places/place.service.js";
 import type { PlaceRepository } from "./modules/places/place.repository.js";
+import type { AdminEventRepository } from "./modules/admin/admin-event.repository.js";
+import { AdminAuditService } from "./modules/admin/admin-audit.service.js";
 import {
   AirQualityService,
   unconfiguredAirQualitySource,
@@ -30,6 +32,8 @@ export interface ContainerConfig {
   cookieSecure: boolean;
   rateLimitMax: number;
   rateLimitWindowMs?: number;
+  /** Máximo de peticiones por IP y ventana para toda la API (además del límite de intentos de sesión). */
+  apiRateLimitMax?: number;
   /** Fuente de calidad del aire. Sin valor, la calidad del aire responde como no disponible. */
   airQualitySource?: AirQualitySource;
 }
@@ -43,6 +47,7 @@ export interface Repositories {
   library: LibraryRepository;
   challenges: ChallengeRepository;
   places: PlaceRepository;
+  adminEvents: AdminEventRepository;
 }
 
 export interface Container {
@@ -53,9 +58,11 @@ export interface Container {
   challenges: ChallengeService;
   airQuality: AirQualityService;
   places: PlaceService;
+  adminAudit: AdminAuditService;
   users: UserRepository;
   tokens: TokenService;
   authLimiter: RequestHandler;
+  apiLimiter: RequestHandler;
   cookieSecure: boolean;
 }
 
@@ -92,6 +99,8 @@ export function createContainer(
 
   const places = new PlaceService(repos.places);
 
+  const adminAudit = new AdminAuditService(repos.adminEvents);
+
   const profile = new ProfileService({
     users: repos.users,
     sessions: repos.sessions,
@@ -99,15 +108,19 @@ export function createContainer(
     dataSources: [carbon.dataSource, challenges.dataSource],
   });
 
-  const authLimiter = rateLimit({
-    windowMs: config.rateLimitWindowMs ?? 15 * 60 * 1000,
-    limit: config.rateLimitMax,
-    standardHeaders: "draft-7",
-    legacyHeaders: false,
-    handler: (_req, _res, next) => {
-      next(tooManyRequests());
-    },
-  });
+  const windowMs = config.rateLimitWindowMs ?? 15 * 60 * 1000;
+  const limiter = (limit: number): RequestHandler =>
+    rateLimit({
+      windowMs,
+      limit,
+      standardHeaders: "draft-7",
+      legacyHeaders: false,
+      handler: (_req, _res, next) => {
+        next(tooManyRequests());
+      },
+    });
+  const authLimiter = limiter(config.rateLimitMax);
+  const apiLimiter = limiter(config.apiRateLimitMax ?? 300);
 
   return {
     auth,
@@ -117,9 +130,11 @@ export function createContainer(
     challenges,
     airQuality,
     places,
+    adminAudit,
     users: repos.users,
     tokens,
     authLimiter,
+    apiLimiter,
     cookieSecure: config.cookieSecure,
   };
 }

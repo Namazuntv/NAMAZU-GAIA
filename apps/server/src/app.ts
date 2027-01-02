@@ -31,6 +31,7 @@ export function createApp({ clientOrigin, container, trustProxy = 0 }: AppOption
   app.use(cors({ origin: clientOrigin, credentials: true }));
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
+  app.use("/api", container.apiLimiter);
 
   app.use("/api", healthRouter);
   app.use("/api/auth", createAuthRouter(container));

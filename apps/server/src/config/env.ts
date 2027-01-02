@@ -12,6 +12,8 @@ const envSchema = z.object({
   RESEND_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().default("NAMAZU-GAIA <no-reply@example.com>"),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
+  /** Máximo de peticiones por IP y 15 minutos para toda la API. */
+  API_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
   /** Saltos de proxy de confianza (Render = 1). Sin esto, el límite de intentos ve la IP del proxy. */
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
   /** DSN de Sentry. Vacío = sin registro de errores externo. */

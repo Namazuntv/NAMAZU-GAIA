@@ -12,6 +12,8 @@ export default tseslint.config(
       "**/dist/**",
       "**/coverage/**",
       "**/node_modules/**",
+      // Worktrees y estado de herramientas: no son código del proyecto.
+      ".claude/**",
       "**/*.seed.json",
       "pnpm-lock.yaml",
     ],

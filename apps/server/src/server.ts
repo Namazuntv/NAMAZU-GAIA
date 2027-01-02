@@ -15,6 +15,7 @@ import { loadSeed, toFactorRecords } from "./modules/carbon/seed.js";
 import { mongoPasswordResetRepository } from "./modules/auth/password-reset.repository.js";
 import { mongoSessionRepository } from "./modules/auth/session.repository.js";
 import { mongoUserRepository } from "./modules/users/user.repository.js";
+import { mongoAdminEventRepository } from "./modules/admin/admin-event.repository.js";
 
 async function main(): Promise<void> {
   const env = loadEnv();
@@ -38,6 +39,7 @@ async function main(): Promise<void> {
       jwtSecret: env.JWT_SECRET,
       cookieSecure: env.NODE_ENV === "production",
       rateLimitMax: env.RATE_LIMIT_MAX,
+      apiRateLimitMax: env.API_RATE_LIMIT_MAX,
     },
     {
       users: mongoUserRepository,
@@ -48,6 +50,7 @@ async function main(): Promise<void> {
       library: mongoLibraryRepository,
       challenges: mongoChallengeRepository,
       places: mongoPlaceRepository,
+      adminEvents: mongoAdminEventRepository,
     },
     mailer,
     seed,
